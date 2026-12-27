@@ -9,159 +9,855 @@
 <link rel="apple-touch-icon" href="./icon.jpg">
 <link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b4534d'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='700' fill='%23faf9f7'%3ESF6%3C/text%3E%3C/svg%3E" type="image/svg+xml">
 <style>
-:root{
-  --bg:#faf9f7;
-  --sf:#f8f6f2;
-  --sf2:#f1eee8;
-  --inp:#ffffff;
-  --bd:#e5e0d8;
-  --track:#e8e3dc;
-  --tx:#3c3a37;
-  --tx2:#6b655d;
-  --tx3:#8c857b;
-  --ac:#b4534d;
-  --ac-h:#9d453f;
-  --ac-s:#f6ebe9;
-  --ac-b:#dfc0bd;
-  --dg:#6c9a83;
-  --dg-s:#edf4f0;
-  --dg-b:#c3d9cd;
-  --sa:#c29156;
-  --sa-s:#f9f2e7;
-  --sa-b:#e7d2b4;
-  --ca:#c99a42;
-  --ca-s:#fbf4e3;
-  --ca-b:#e8d39f;
-  --sh:0 2px 10px rgba(60,58,55,.06);
-}
+:root{--bg:#faf9f7;--sf:#f8f6f2;--sf2:#f1eee8;--inp:#fff;--bd:#e5e0d8;--tr:#e8e3dc;--tx:#3c3a37;--tx2:#6b655d;--tx3:#8c857b;--ac:#b4534d;--ach:#9d453f;--acs:#f6ebe9;--acb:#dfc0bd;--dg:#6c9a83;--dgs:#edf4f0;--dgb:#c3d9cd;--sas:#f9f2e7;--sab:#e7d2b4;--ca:#c99a42;--cas:#fbf4e3;--cab:#e8d39f;--sh:0 2px 8px rgba(60,58,55,.06)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.45;overflow-x:hidden}
-button,input,select,textarea{font-family:inherit;color:inherit}
-button{cursor:pointer;border:none;background:none;padding:0}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
 .app{max-width:760px;margin:0 auto;padding:10px 12px 64px}
+.err{background:#fff0ee;border:1px solid var(--acb);color:#8a332d;border-radius:10px;padding:10px;margin-bottom:10px;font-size:12px;word-break:break-word}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 10px}
 .brand{display:flex;align-items:center;gap:8px;min-width:0}
-.brand-ic{width:30px;height:30px;border-radius:9px;background:var(--ac);color:#faf9f7;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;overflow:hidden;flex-shrink:0}
-.brand-ic img{width:100%;height:100%;object-fit:cover;display:block}
-.brand-title{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--tx);white-space:nowrap}
-.btn-add{background:var(--ac);color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:10px;white-space:nowrap;box-shadow:0 1px 4px rgba(180,83,77,.2)}
-.btn-add:active{background:var(--ac-h)}
-
+.bic{width:30px;height:30px;border-radius:9px;background:var(--ac);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;overflow:hidden;flex-shrink:0}
+.bic img{width:100%;height:100%;object-fit:cover;display:block}
+.bt{font-size:18px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.badd,.bsv{background:var(--ac);color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:10px;white-space:nowrap}
+.badd:active,.bsv:active{background:var(--ach)}
 .card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh)}
-.hp-card{padding:11px 12px 10px;margin-bottom:10px}
-.hp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.hp-read{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--tx)}
-.hp-val{font-variant-numeric:tabular-nums;font-size:15px;font-weight:800;color:var(--ac)}
-.max-chip{font-size:11px;font-weight:700;color:var(--tx2);background:var(--sf2);border:1px solid var(--bd);border-radius:999px;padding:3px 8px}
-.ca-sw{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--tx2);user-select:none}
-.ca-sw.on{color:var(--ca)}
-.ca-track{width:40px;height:22px;border-radius:999px;background:var(--track);border:1px solid var(--bd);position:relative;transition:background .16s,border-color .16s;flex-shrink:0}
-.ca-sw.on .ca-track{background:var(--ca-s);border-color:var(--ca)}
-.ca-knob{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid var(--bd);box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .16s,background .16s}
-.ca-sw.on .ca-knob{transform:translateX(18px);background:var(--ca);border-color:var(--ca)}
-
-.hp-ref{padding:4px 6px;touch-action:none;cursor:pointer;outline:none}
-.hp-ref:focus-visible .hp-track{box-shadow:inset 0 0 0 2px var(--ac)}
-.hp-bar-area{position:relative;height:22px}
-.hp-track{position:relative;width:100%;height:100%;background:var(--track);border-radius:4px;overflow:hidden;transform:skewX(-18deg);box-shadow:inset 0 0 0 1px var(--bd)}
-.hp-fill{position:absolute;top:0;left:0;bottom:0;background:linear-gradient(90deg,#c97a75 0%,var(--ac) 100%);transition:width .05s linear}
-.hp-fill.low{background:linear-gradient(90deg,#d8b163 0%,var(--ca) 100%)}
-.hp-tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(250,249,247,.75);pointer-events:none}
-.hp-tick.t25{left:25%;width:2px;background:rgba(201,154,66,.9)}
-.hp-tick.t50{left:50%}
-.hp-tick.t75{left:75%}
-.hp-handle-layer{position:absolute;inset:0;transform:skewX(-18deg);pointer-events:none}
-.hp-handle{position:absolute;top:-2px;bottom:-2px;width:10px;border-radius:3px;background:#fff;border:2px solid var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.18)}
-.hp-jumps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
-.hp-j{font-size:11px;font-weight:700;color:var(--tx2);background:var(--sf2);border:1px solid var(--bd);border-radius:8px;padding:5px 4px;text-align:center;font-variant-numeric:tabular-nums}
-.hp-j.ca-j{color:#9a7121;background:var(--ca-s);border-color:var(--ca-b)}
-.hp-j:active{opacity:.8}
-
-.char-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:var(--sf2);border:1px solid var(--bd);border-radius:12px;margin-bottom:10px}
-.char-btn{min-height:38px;border-radius:8px;font-size:12px;font-weight:700;color:var(--tx2);display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
-.char-btn.on{background:var(--inp);color:var(--ac);box-shadow:0 1px 4px rgba(60,58,55,.08);border:1px solid var(--ac-b)}
-.char-cnt{font-size:10px;font-weight:600;color:var(--tx3)}
-.char-btn.on .char-cnt{color:var(--ac)}
-
+.hp-c{padding:11px 12px 10px;margin-bottom:10px}
+.hp-t{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.hp-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.hp-v{font-variant-numeric:tabular-nums;font-size:15px;font-weight:800;color:var(--ac)}
+.mchip{font-size:11px;font-weight:700;color:var(--tx2);background:var(--sf2);border:1px solid var(--bd);border-radius:99px;padding:3px 8px}
+.casw{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--tx2);user-select:none;-webkit-user-select:none}
+.casw.on{color:var(--ca)}
+.catr{width:40px;height:22px;border-radius:99px;background:var(--tr);border:1px solid var(--bd);position:relative;flex-shrink:0}
+.casw.on .catr{background:var(--cas);border-color:var(--ca)}
+.cakn{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid var(--bd);transition:transform .14s}
+.casw.on .cakn{transform:translateX(18px);background:var(--ca);border-color:var(--ca)}
+.hpr{padding:4px 6px;touch-action:none;cursor:pointer;outline:0}
+.hpr:focus-visible .hptr{box-shadow:inset 0 0 0 2px var(--ac)}
+.hpba{position:relative;height:22px}
+.hptr{position:relative;width:100%;height:100%;background:var(--tr);border-radius:4px;overflow:hidden;transform:skewX(-18deg);box-shadow:inset 0 0 0 1px var(--bd)}
+.hpf{position:absolute;top:0;left:0;bottom:0;background:linear-gradient(90deg,#c97a75,var(--ac))}
+.hpf.low{background:linear-gradient(90deg,#d8b163,var(--ca))}
+.tk{position:absolute;top:0;bottom:0;width:1px;background:rgba(250,249,247,.75);pointer-events:none}
+.t25{left:25%;width:2px;background:rgba(201,154,66,.9)}.t50{left:50%}.t75{left:75%}
+.hphl{position:absolute;inset:0;transform:skewX(-18deg);pointer-events:none}
+.hph{position:absolute;top:-2px;bottom:-2px;width:10px;border-radius:3px;background:#fff;border:2px solid var(--tx)}
+.hpj{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.hj{font-size:11px;font-weight:700;color:var(--tx2);background:var(--sf2);border:1px solid var(--bd);border-radius:8px;padding:5px 4px;text-align:center;font-variant-numeric:tabular-nums}
+.hj.cj{color:#9a7121;background:var(--cas);border-color:var(--cab)}
+.cseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:var(--sf2);border:1px solid var(--bd);border-radius:12px;margin-bottom:10px}
+.cbtn{min-height:38px;border-radius:8px;font-size:12px;font-weight:700;color:var(--tx2);display:flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap}
+.cbtn.on{background:var(--inp);color:var(--ac);border:1px solid var(--acb)}
+.ccnt{font-size:10px;font-weight:600;color:var(--tx3)}.cbtn.on .ccnt{color:var(--ac)}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.tab-btn{min-height:40px;border-radius:11px;font-size:13px;font-weight:700;color:var(--tx2);background:var(--sf);border:1px solid var(--bd)}
-.tab-btn.on{background:var(--ac-s);color:var(--ac);border-color:var(--ac-b)}
-
-.sum-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:var(--tx2)}
-.sum-stats{display:flex;align-items:center;gap:8px;font-weight:700}
-.ko-pill{color:var(--ac);background:var(--ac-s);border:1px solid var(--ac-b);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
-.sum-acts{display:flex;align-items:center;gap:6px}
-.chip{font-size:12px;font-weight:700;color:var(--tx2);background:var(--sf);border:1px solid var(--bd);border-radius:999px;padding:6px 11px;min-height:32px}
-.chip.on{background:var(--ac-s);color:var(--ac);border-color:var(--ac-b)}
-
-.flt-panel{padding:11px;margin-bottom:10px;display:grid;gap:9px}
-.flt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-@media(max-width:480px){.flt-grid{grid-template-columns:1fr 1fr}}
-.fld-lbl{display:block;font-size:11px;font-weight:700;color:var(--tx2);margin-bottom:4px}
-.inp{width:100%;background:var(--inp);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;font-size:13px;color:var(--tx)}
-.inp:focus{outline:none;border-color:var(--ac)}
-
-.wall-panel{padding:11px;margin-bottom:10px;border-color:var(--ac-b);background:#fcfaf7}
-.wall-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.wall-title{font-size:13px;font-weight:800;color:var(--ac)}
-.wall-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;background:var(--sf2);border:1px solid var(--bd);border-radius:10px;margin-bottom:8px}
-.wall-btn{min-height:34px;border-radius:7px;font-size:12px;font-weight:700;color:var(--tx2)}
-.wall-btn.on{background:var(--ac);color:#fff}
-.sa-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
-.sa-tab{font-size:11px;font-weight:700;color:var(--tx2);background:var(--sf);border:1px solid var(--bd);border-radius:999px;padding:5px 10px}
-.sa-tab.on{background:var(--sa-s);color:#8f632b;border-color:var(--sa-b)}
-.wall-list{display:grid;gap:6px;max-height:310px;overflow-y:auto;padding-right:2px}
-.w-row{width:100%;text-align:left;background:var(--inp);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.w-row:active{background:var(--ac-s)}
-.w-left{min-width:0;flex:1}
-.w-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:2px}
-.w-rec{font-size:12px;color:var(--tx);word-break:break-word}
-.w-right{text-align:right;flex-shrink:0}
-.w-dmg{font-size:15px;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums}
-.w-diff{font-size:10px;font-weight:700;color:var(--tx3)}
-.w-diff.up{color:var(--dg)}
-.w-diff.dn{color:var(--ac)}
-
+.tbtn{min-height:40px;border-radius:11px;font-size:13px;font-weight:700;color:var(--tx2);background:var(--sf);border:1px solid var(--bd)}
+.tbtn.on{background:var(--acs);color:var(--ac);border-color:var(--acb)}
+.sbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:var(--tx2)}
+.sst,.sac{display:flex;align-items:center;gap:6px;font-weight:700}
+.kpill{color:var(--ac);background:var(--acs);border:1px solid var(--acb);padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700}
+.chip{font-size:12px;font-weight:700;color:var(--tx2);background:var(--sf);border:1px solid var(--bd);border-radius:99px;padding:6px 11px;min-height:32px}
+.chip.on{background:var(--acs);color:var(--ac);border-color:var(--acb)}
+.flt{padding:11px;margin-bottom:10px;display:grid;gap:9px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:480px){.fg{grid-template-columns:1fr 1fr}}
+.lbl{display:block;font-size:11px;font-weight:700;color:var(--tx2);margin-bottom:4px}
+.inp{width:100%;background:var(--inp);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;font-size:13px}
+.inp:focus{outline:0;border-color:var(--ac)}
+.wp{padding:11px;margin-bottom:10px;border-color:var(--acb);background:#fcfaf7}
+.wh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.wt{font-size:13px;font-weight:800;color:var(--ac)}
+.wseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;background:var(--sf2);border:1px solid var(--bd);border-radius:10px;margin-bottom:8px}
+.wbtn{min-height:34px;border-radius:7px;font-size:12px;font-weight:700;color:var(--tx2)}.wbtn.on{background:var(--ac);color:#fff}
+.sat{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.stb{font-size:11px;font-weight:700;color:var(--tx2);background:var(--sf);border:1px solid var(--bd);border-radius:99px;padding:5px 10px}
+.stb.on{background:var(--sas);color:#8f632b;border-color:var(--sab)}
+.wl{display:grid;gap:6px;max-height:300px;overflow-y:auto;padding-right:2px}
+.wr{width:100%;text-align:left;background:var(--inp);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wr:active{background:var(--acs)}
+.wlf{min-width:0;flex:1}.wm{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:2px}
+.wrc{font-size:12px;word-break:break-word}
+.wrt{text-align:right;flex-shrink:0}.wdg{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.wdf{font-size:10px;font-weight:700;color:var(--tx3)}.wdf.up{color:var(--dg)}.wdf.dn{color:var(--ac)}
 .list{display:grid;gap:8px}
-.c-card{padding:11px 12px;transition:border-color .2s,box-shadow .2s}
-.c-card.hl{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac-s)}
-.c-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:5px}
-.c-title-wrap{min-width:0;flex:1}
-.c-badges{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:3px}
-.c-name{font-size:14px;font-weight:700;color:var(--tx);word-break:break-word}
-.c-dmg-box{text-align:right;flex-shrink:0}
-.c-dmg-line{display:flex;align-items:center;justify-content:flex-end;gap:4px}
-.c-dmg{font-size:19px;font-weight:800;line-height:1.1;color:var(--tx);font-variant-numeric:tabular-nums}
-.c-dmg.ca{color:#9a7121}
-.c-rec{font-size:13px;color:var(--tx);background:var(--sf2);border-radius:8px;padding:7px 9px;margin:6px 0;word-break:break-word;line-height:1.5}
+.cc{padding:11px 12px}.cc.hl,.oc.hl{border-color:var(--ac);box-shadow:0 0 0 2px var(--acs)}
+.ct{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:5px}
+.ctw{min-width:0;flex:1}.cb{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:3px}
+.cn{font-size:14px;font-weight:700;word-break:break-word}
+.cdb{text-align:right;flex-shrink:0}.cdl{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.cd{font-size:19px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.cd.ca{color:#9a7121}
+.cr{font-size:13px;background:var(--sf2);border-radius:8px;padding:7px 9px;margin:6px 0;word-break:break-word;line-height:1.5}
 .sep{color:var(--tx3);padding:0 3px;font-weight:600}
-.hl-od{color:#8f632b;font-weight:700}
-.hl-sa{color:var(--ac);font-weight:700}
-.hl-r{color:#49715d;font-weight:700}
-.c-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.c-memo{font-size:12px;color:var(--tx2);flex:1;min-width:140px}
-.c-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.act-btn{font-size:11px;font-weight:700;color:var(--tx2);background:var(--sf2);border:1px solid var(--bd);border-radius:7px;padding:5px 9px}
-.act-btn.del{color:var(--ac)}
-
+.ho{color:#8f632b;font-weight:700}.hs{color:var(--ac);font-weight:700}.hr{color:#49715d;font-weight:700}
+.cf{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cm{font-size:12px;color:var(--tx2);flex:1;min-width:120px}
+.ca-b{display:flex;gap:6px;flex-shrink:0}
+.ab{font-size:11px;font-weight:700;color:var(--tx2);background:var(--sf2);border:1px solid var(--bd);border-radius:7px;padding:5px 9px}.ab.del{color:var(--ac)}
 .b{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx2);white-space:nowrap}
-.b-dg{background:var(--dg-s);border-color:var(--dg-b);color:#446e59}
-.b-sa{background:var(--sa-s);border-color:var(--sa-b);color:#8f632b}
-.b-ca{background:var(--ca-s);border-color:var(--ca-b);color:#8f6a1f}
-.b-ko{background:var(--ac);border-color:var(--ac);color:#fff}
-.b-wa{background:#f3ede9;border-color:#d8c4b8;color:#7a4b38}
-.b-wb{background:var(--ac-s);border-color:var(--ac-b);color:var(--ac)}
-.b-est{background:var(--sf2);border-color:var(--bd);color:var(--tx3)}
-.b-f{background:#fff;border-color:var(--ac-b);color:var(--ac);cursor:pointer;font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px}
+.bdg{background:var(--dgs);border-color:var(--dgb);color:#446e59}
+.bsa{background:var(--sas);border-color:var(--sab);color:#8f632b}
+.bca{background:var(--cas);border-color:var(--cab);color:#8f6a1f}
+.bko{display:none;background:var(--ac);border-color:var(--ac);color:#fff}
+.is-ko .bko{display:inline-block}
+.bwa{background:#f3ede9;border-color:#d8c4b8;color:#7a4b38}
+.bwb{background:var(--acs);border-color:var(--acb);color:var(--ac)}
+.bes{color:var(--tx3)}
+.bf{background:#fff;border-color:var(--acb);color:var(--ac);font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;border:1px solid var(--acb)}
+.brst{width:100%;margin-top:14px;padding:12px;border-radius:12px;background:var(--sf);border:1px solid var(--bd);color:var(--tx2);font-size:13px;font-weight:700}
+.subs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.oc,.mc{padding:11px 12px}
+.oh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.of{font-size:12px;font-weight:800;color:#fff;background:var(--ac);border-radius:6px;padding:2px 8px}
+.oa{font-size:10px;font-weight:700;color:var(--tx2);background:var(--sf2);border:1px solid var(--bd);border-radius:5px;padding:2px 6px}
+.oe{font-size:13px;font-weight:700}
+.ol{margin:4px 0 0;padding-left:18px;font-size:12.5px;color:var(--tx2);display:grid;gap:3px}
+.oj{display:inline-block;margin:6px 4px 0 0;font-size:11px;font-weight:700;color:var(--ac);background:var(--acs);border:1px solid var(--acb);border-radius:5px;padding:1px 6px}
+.mt{font-size:14px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lbtn{font-size:12px;font-weight:700;color:var(--ac);background:var(--acs);border:1px solid var(--acb);border-radius:8px;padding:6px 10px}
+.emp{text-align:center;color:var(--tx3);font-size:13px;padding:24px 12px;background:var(--sf);border:1px dashed var(--bd);border-radius:12px}
+.hide{display:none!important}
+.mbg{position:fixed;inset:0;background:rgba(60,58,55,.35);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:10px}
+@media(min-width:600px){.mbg{align-items:center}}
+.mdl{width:100%;max-width:620px;max-height:92vh;overflow-y:auto;background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:14px;box-shadow:0 8px 24px rgba(60,58,55,.18)}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mti{font-size:16px;font-weight:800}.mcl{font-size:20px;color:var(--tx2);padding:2px 8px}
+.mb{display:grid;gap:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.ob{min-height:34px;border-radius:8px;font-size:12px;font-weight:700;color:var(--tx2);background:var(--sf);border:1px solid var(--bd)}.ob.on{background:var(--acs);color:var(--ac);border-color:var(--acb)}
+.pts{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:6px}
+.pt{font-size:11px;font-weight:700;padding:6px 2px;border-radius:8px;background:var(--sf2);border:1px solid var(--bd);color:var(--tx2)}.pt.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-height:148px;overflow-y:auto;padding:2px}
+.pb{font-size:11px;font-weight:600;padding:7px 4px;border-radius:8px;background:#fff;border:1px solid var(--bd);word-break:break-word}.pb:active{background:var(--acs);border-color:var(--acb)}
+.mf{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.bcn{padding:9px 16px;border-radius:10px;background:var(--sf2);border:1px solid var(--bd);font-size:13px;font-weight:700;color:var(--tx2)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tx);color:var(--bg);font-size:12px;font-weight:700;padding:9px 16px;border-radius:99px;z-index:80;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="errBox" class="err hide"></div>
+  <header class="hdr">
+    <div class="brand">
+      <div class="bic"><img src="./icon.jpg" alt="SF6" onerror="this.parentNode.textContent='SF6'"></div>
+      <div class="bt">SF6 Combo Note</div>
+    </div>
+    <button type="button" id="addBtn" class="badd">＋ 追加</button>
+  </header>
 
-.btn-reset{width:100%;margin-top:14px;padding:12px;border-radius:12px;background:var(--sf);border:1px solid var(--bd);color:var(--tx2);font-size:13px;font-weight:700}
-.btn-reset:active{background:var(--sf2)}
+  <section class="card hp-c" aria-label="相手HP設定">
+    <div class="hp-t">
+      <div class="hp-r">
+        <span>相手HP</span>
+        <span id="hpText" class="hp-v">10,000 / 10,000</span>
+        <button type="button" id="maxBtn" class="mchip" title="最大HP切替">上限 10,000</button>
+      </div>
+      <button type="button" id="caSw" class="casw" role="switch" aria-checked="false">
+        <span class="catr"><span class="cakn"></span></span><span>CA (+250)</span>
+      </button>
+    </div>
+    <div id="hpRef" class="hpr" role="slider" tabindex="0" aria-label="相手残りHP" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="10000">
+      <div class="hpba">
+        <div class="hptr"><div id="hpFill" class="hpf" style="width:100%"></div><div class="tk t25"></div><div class="tk t50"></div><div class="tk t75"></div></div>
+        <div class="hphl"><div id="hpHdl" class="hph" style="left:100%;transform:translateX(-100%)"></div></div>
+      </div>
+    </div>
+    <div id="hpJumps" class="hpj"></div>
+  </section>
 
-.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
-.oki-card{padding:11px 12px}
-.oki-card.hl{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac-s)}
-.oki-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
-.oki-f{font-size:12px;font-weight:800;color:#fff;background:var(--ac);border-radius:6px;padding:2px 8px}
-.oki-area{font-size:10px;font-weight:700;color:var(--tx2);background:var(--sf2);border:1px solid var(--bd);border-radius:5px;padding:2px 6px}
-.oki-ender{font-size:13px;font-weight:700;color:var(--tx)}
-.oki-items{margin:4px 0 0;padding-left:18px;font-size:12.
+  <nav id="charSeg" class="cseg" role="tablist" aria-label="キャラ切替"></nav>
+  <nav class="tabs" role="tablist" aria-label="メインタブ">
+    <button type="button" class="tbtn on" data-tab="combo">コンボ</button>
+    <button type="button" class="tbtn" data-tab="oki">起き攻め</button>
+    <button type="button" class="tbtn" data-tab="memo">メモ</button>
+  </nav>
+
+  <main id="pCombo">
+    <div class="sbar">
+      <div class="sst"><span id="cntTx">0件</span><span id="koPill" class="kpill">KO 0件</span></div>
+      <div class="sac"><button type="button" id="koBtn" class="chip">KOのみ</button><button type="button" id="fltBtn" class="chip">絞り込み</button></div>
+    </div>
+    <section id="fltP" class="card flt hide">
+      <div class="fg">
+        <div><label class="lbl" for="fCat">状況</label><select id="fCat" class="inp"></select></div>
+        <div><label class="lbl" for="fG">Dゲージ</label><select id="fG" class="inp"></select></div>
+        <div><label class="lbl" for="fSa">SA</label><select id="fSa" class="inp"></select></div>
+      </div>
+      <div><label class="lbl" for="fQ">キーワード検索</label><input id="fQ" type="search" class="inp" placeholder="技名・ルート・メモで検索"></div>
+    </section>
+    <section id="wallP" class="card wp hide"></section>
+    <div id="cList" class="list"></div>
+    <button type="button" id="rstBtn" class="brst">初期データに戻す</button>
+  </main>
+
+  <main id="pOki" class="hide">
+    <div id="oSubs" class="subs"></div>
+    <div style="margin-bottom:9px"><input id="oQ" type="search" class="inp" placeholder="フレーム・技名・メモで検索"></div>
+    <div id="oList" class="list"></div>
+  </main>
+  <main id="pMemo" class="hide"><div id="mList" class="list"></div></main>
+</div>
+
+<div id="mBg" class="mbg hide" role="dialog" aria-modal="true" aria-labelledby="mTi">
+  <div class="mdl">
+    <div class="mh"><div id="mTi" class="mti">コンボ追加</div><button type="button" id="mCl" class="mcl" aria-label="閉じる">×</button></div>
+    <div class="mb">
+      <div><span class="lbl">キャラクター</span><div id="mChar" class="g4"></div></div>
+      <div class="g2">
+        <div><label class="lbl" for="mCat">状況</label><select id="mCat" class="inp"></select></div>
+        <div><label class="lbl" for="mName">名称</label><input id="mName" type="text" class="inp" placeholder="例: 中足R強竜巻"></div>
+      </div>
+      <div><label class="lbl" for="mRec">レシピ</label><textarea id="mRec" rows="2" class="inp" placeholder="技パレットまたは直接入力"></textarea></div>
+      <div><div id="pTabs" class="pts"></div><div id="pGrid" class="pg"></div></div>
+      <div class="g2">
+        <div><label class="lbl" for="mDmg">ダメージ</label><input id="mDmg" type="number" class="inp" inputmode="numeric" placeholder="例: 3200"></div>
+        <div><label class="lbl" for="mPlus">有利フレーム</label><input id="mPlus" type="text" class="inp" placeholder="例: +41"></div>
+      </div>
+      <div><span class="lbl">Dゲージ</span><div id="mG" class="g4"></div></div>
+      <div class="g2">
+        <div><span class="lbl">SA</span><div id="mSa" class="g4"></div></div>
+        <div><span class="lbl">壁ドンA/B</span><div id="mSide" class="g3"></div></div>
+      </div>
+      <div><label class="lbl" for="mMemo">メモ（任意）</label><input id="mMemo" type="text" class="inp" placeholder="条件・注意点など"></div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--tx2)">
+        <input id="mEst" type="checkbox" style="width:17px;height:17px;accent-color:var(--ac)"><span>目安値として表示（「目安」バッジ）</span>
+      </label>
+    </div>
+    <div class="mf"><button type="button" id="mCan" class="bcn">キャンセル</button><button type="button" id="mSav" class="bsv">保存</button></div>
+  </div>
+</div>
+<div id="toast" class="toast hide"></div>
+
+<script>
+(function(){
+'use strict';
+
+var K_C='sf6_combo_note_combos_v1',K_CH='sf6_combo_note_char_v1',K_CA='sf6_combo_note_ca_v1',K_MH='sf6_combo_note_maxhp_v1',K_HP='sf6_combo_note_hp_v1',K_W='sf6_combo_note_wall_side_v1';
+var FS=['sf6_combo_note_akuma_core_seed_v1','sf6_combo_note_akuma_wall_seed_v1','sf6_combo_note_terry_seed_v2','sf6_combo_note_ken_seed_v1','sf6_combo_note_luke_seed_v1'];
+var CH=['akuma','terry','ken','luke'],CL={akuma:'C豪鬼',terry:'Cテリー',ken:'Cケン',luke:'Cルーク'};
+var MHS=[10000,10500,11000,9000],GO=[0,1,2,3,4,5,6,'full'],SO=['none','1','2','3'];
+var CATS=['対空','中央','画面端','壁ドン(ガード)','壁ドン(ヒット)','弱始動','中始動','強・PC','無敵技ガード','シミー','インパクト','投げ後','ジャスパ','スタン','リーサル','A始動','B始動','C始動','特殊','カスタム'];
+var OC=['有利F別','中央','画面端','ラッシュ','SA・CA'],PT=['通常','特殊','必殺','DR・ｼｽﾃﾑ','SA'];
+
+function $(i){return document.getElementById(i);}
+function sc(el,c,on){if(!el)return;if(on)el.classList.add(c);else el.classList.remove(c);}
+function err(m){var b=$('errBox');if(!b)return;b.textContent='表示エラー: '+m;b.classList.remove('hide');}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
+function fmt(n){var x=+n;return isNaN(x)?'—':x.toLocaleString('ja-JP');}
+function lg(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function ls(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function ng(g){if(g===0||g==='0'||g==='ノーゲージ'||g===''||g==null)return 0;var s=String(g).trim().toLowerCase();if(s==='full'||s==='フル'||s==='bo')return 'full';var m=s.match(/^\+?([1-6])/);return m?+m[1]:0;}
+function fg(g){var n=ng(g);return n===0?'ノーゲージ':(n==='full'?'フル':n+'本');}
+function ns(v){var s=String(v==null?'none':v).toUpperCase().replace('SA','').trim();return(s==='1'||s==='2'||s==='3')?s:'none';}
+function nr(r){return String(r||'').replace(/\s*[>＞›]\s*/g,' › ').replace(/\s+/g,' ').trim();}
+function gv(g){return g==='f'?'full':(g||0);}
+function mk(id,ch,ci,nm,rc,d,g,sa,pf,m,sd,est){
+  return{id:id,char:ch,cat:CATS[ci],name:nm,recipe:nr(rc),dmg:d==null?null:+d,gauge:ng(g),sa:ns(sa),plusF:pf||'',memo:m||'',side:sd||'',est:!!est};
+}
+
+// 壁ドン A/B (36): [side, sa, gauge, dmg, recipe, plusF, memo('b'=基準 / 数値=基準比+N)]
+var AW=[
+['A',0,1,2304,'2強P>波動>強竜巻','+31','b'],['B',0,1,2970,'遅らせ2強P>波動>強竜巻','+31','b'],
+['A',0,3,2606,'2強P>ODシャッカ>強竜巻','',302],['B',0,3,3265,'2強P>ODタメ波動>強竜巻','',295],
+['A',0,4,2791,'2強P>ODシャッカ>ラッシュ2強P>強竜巻','',487],['B',0,4,3413,'2強P>ODタメ波動>ラッシュ4強K>中竜巻>強竜巻','',443],
+['A',0,5,2888,'2強P>微ためOD波動>ODシャッカ>強竜巻','',584],['B',0,5,3575,'2強P>ODタメ波動>ODシャッカ>強竜巻','',605],
+['A',0,'f',3131,'2強P>ODシャッカ>ラッシュ2強P>ラッシュ4強K>中竜巻>強竜巻','',827],['B',0,'f',3645,'4強K>ODタメ波動>OD斬空>ODシャッカ>強竜巻','',675],
+['A',1,1,2688,'2強P>波動>SA1','','b'],['B',1,1,3330,'2強P>波動>SA1','','b'],
+['A',1,3,3040,'4強K>ODタメ波動>空中SA1>強竜巻','',352],['B',1,3,3945,'4強K>ODタメ波動>空中SA1>強竜巻','',615],
+['A',1,5,3186,'ラッシュ2強P>OD百鬼斬空>4強K>タメ波動>ラッシュ骸>SA1','',498],['B',1,5,3980,'4強K>ODタメ波動>空中SA1>OD昇竜','',650],
+['A',1,'f',3448,'ラッシュ2強P>OD百鬼斬空>4強K>タメ波動>ラッシュ2強P>4強K>百鬼K>SA1','',760],['B',1,'f',4052,'4強K>ODタメ波動>OD斬空>ラッシュ中K>ラッシュ4強K>百鬼K>SA1','',722],
+['A',2,1,3856,'2強P>SA2>4強K>中竜巻>強竜巻','','b'],['B',2,1,4110,'遅らせ2強P>波動>SA2>4強K>中竜巻>強竜巻','','b'],
+['A',2,3,3984,'2強P>SA2>4強K>OD竜巻>強竜巻','',128],['B',2,3,4250,'2強P>OD百鬼斬空>SA2>4強K>中竜巻>強竜巻','',140],
+['A',2,5,4048,'2強P>SA2>2強P>OD竜巻>OD昇竜','',192],['B',2,5,4555,'2強P>ODタメ波動>ODシャッカ>SA2','',445],
+['A',2,'f',4112,'ラッシュ2強P>OD百鬼斬空>4強K>タメ波動>ラッシュ2強P>ラッシュ4強K>百鬼K>SA2>4強K>中竜巻>強竜巻','',256],['B',2,'f',4784,'4強K>ODタメ波動>OD斬空>ラッシュ中K>ラッシュ4強K>百鬼K>SA2>4強K>中竜巻>強竜巻','',674],
+['A',3,1,4136,'2強P>中竜巻>弱昇竜>SA3','','b'],['B',3,1,4770,'2強P>中竜巻>弱昇竜>SA3','','b'],
+['A',3,2,4200,'4強K>タメ波動>ラッシュ2強P>中竜巻>弱昇竜>SA3','',64],['B',3,2,5045,'4強K>タメ波動>ラッシュ2強P>中竜巻>弱昇竜>SA3','',275],
+['A',3,3,4520,'2強P>微ためOD波動>中竜巻>弱昇竜>SA3','',384],['B',3,3,5215,'4強K>ODタメ波動>中竜巻>弱昇竜>SA3','',445],
+['A',3,4,4848,'2強P>ODシャッカ>ラッシュ2強P>中竜巻>弱昇竜>SA3','',712],['B',3,4,5370,'2強P>ODタメ波動>ラッシュ2強P>中竜巻>弱昇竜>SA3','',600],
+['A',3,'f',5071,'2強P>ODシャッカ>ラッシュ2強P>ラッシュ2強P>中竜巻>弱昇竜>SA3','',935],['B',3,'f',5556,'4強K>ODタメ波動>OD斬空>ラッシュ中K>ラッシュ2強P>中竜巻>弱昇竜>SA3','',786]
+];
+
+// 豪鬼基本 (63): [id, catIdx, name, recipe, dmg, gauge, sa, plusF, memo]
+var AC=[
+['aa1',0,'J中P OD空竜巻','J中P>OD空竜巻>強昇竜',3000,2,0,'+30','空対空'],
+['aa2',0,'J中P 端リーサル','J中P>OD斬空>OD金剛>R下大P>下大P>中竜巻>弱昇竜>SA3',6014,'f',3,'','端空対空リーサル'],
+['aa3',0,'引大K 対空運び','引大K>1段溜め弱弾>R引大K>中竜巻>強昇竜',2900,1,0,'+30','距離で溜め無し'],
+['m1',1,'弱 中竜巻〆','弱P>下弱P>弱K>中竜巻',1350,0,0,'+41','立限定・運び'],
+['m2',1,'下弱P×2 強竜巻','下弱P×2>強竜巻',1660,0,0,'+34','立限定'],
+['m3',1,'弱 弱竜巻下大K','弱P>下弱P>弱K>弱竜巻>下大K',1470,0,0,'+37','立限定・R起き攻め'],
+['m4',1,'弱 強昇竜〆','弱P>下弱P>弱K>強昇竜',1650,0,0,'+30','しゃがみ可'],
+['m5',1,'弱K CR中竜巻','弱K>CR下弱P>下大P>中竜巻',1545,3,0,'+41'],
+['m6',1,'弱K リーサルSA3','弱K>CR下弱P>下大P>CR前大P>下大P>強金剛>SA3',4277,'f',3],
+['m7',1,'下中P×2 中竜巻','下中P>下中P>中竜巻',2000,0,0,'+41','立限定'],
+['m8',1,'下中P×2 強昇竜','下中P>下中P>強昇竜',2400,0,0,'+30'],
+['m9',1,'下中P×2 中金剛','下中P>下中P>中金剛',2260,0,0,'+32'],
+['m10',1,'下中P OD竜巻','下中P>OD竜巻>中昇竜',2640,2,0,'+32'],
+['m11',1,'中K 中竜巻','中K>中竜巻',1700,0,0,'+41','強制立ち'],
+['m12',1,'中足 CR中竜巻','下中K>CR大P>中K>中竜巻',1967,3,0,'+41'],
+['m13',1,'中足 CR強竜巻','下中K>CR大P>中K>強竜巻',2273,3,0,'+34','端到達時'],
+['m14',1,'下中P リーサルSA3','下中P>CR前大P>下大P>CR前大P>下大P>強金剛>SA3',5405,'f',3],
+['m15',1,'大P リーサルSA3','大P>CR前大P>下大P>CR前大P>下大P>強金剛>SA3',5605,'f',3],
+['m16',8,'強金剛PC 中竜巻','強金剛(PC)>下大P>中竜巻',2780,0,0,'+41','ノーゲージ起き攻め'],
+['m17',8,'強金剛PC 強金剛','強金剛(PC)>下大P>強金剛',3120,0,0,'+47'],
+['m18',8,'強金剛PC 強竜巻','強金剛(PC)>下大P>強竜巻',3260,0,0,'+34','端到達時'],
+['m19',8,'強金剛PC 1本運び','強金剛(PC)>引大K>弱弾>R大P>中竜巻',3422,1,0,'+45'],
+['m20',8,'強金剛PC OD百鬼','強金剛(PC)>引大K>OD百鬼竜巻>強竜巻',3880,2,0,'+32'],
+['m21',8,'強金剛PC OD溜め弾','強金剛(PC)>引大K>OD溜め弾>R引大K>中竜巻>強昇竜',4163,3,0,'+30'],
+['m22',8,'強金剛PC フルSA3','強金剛(PC)>下大P>CR前大P>下大P>CR前大P>下大P>強金剛>SA3',6297,'f',3],
+['m23',10,'中央DI 引大K','前歩き>引大K>中竜巻>強昇竜',3050,0,0,'+30','ノーゲージ最大'],
+['m24',10,'中央DI 下大P','前歩き>下大P>中竜巻',2380,0,0,'+45','起き攻め重視'],
+['m25',10,'中央DI 1本運び','前ステ>引大K>弱弾>R大P>中竜巻',2918,1,0,'+45'],
+['m26',12,'弱ジャスパ','下中P(PC)>大P>中竜巻',1160,0,0,'+41'],
+['m27',12,'中以上ジャスパ','大K(PC)>下中P×2>中竜巻',1370,0,0,'+41'],
+['c1',2,'端弱 OD弾昇竜','弱P>下弱P>弱K>OD弾>強昇竜',1950,2,0,'+30'],
+['c2',2,'端弱K リーサルSA3','弱K>CR下弱P>下大P>OD金剛>下大P>CR下大P>溜め弱弾>弱昇竜>SA3',4475,'f',3],
+['c3',2,'端OD金剛 基本','下中P>OD金剛>下大P>弱弾>強竜巻',3710,2,0,'+31','中K空振り+5'],
+['c4',2,'端OD金剛 SA1','下中P>OD金剛>下大P>弱弾>SA1',4010,2,1,'+7'],
+['c5',2,'端OD金剛 SA2','下中P>OD金剛>SA2>引大K>百鬼K>強竜巻',4360,2,2,'+32'],
+['c6',2,'端OD金剛 SA3','下中P>OD金剛>下大P>中竜巻>弱昇竜>SA3',5530,2,3],
+['c7',2,'端OD金剛+2本','下中P>OD金剛>引大K>OD溜め弾>中竜巻>強竜巻',3950,4,0,'+31'],
+['c8',2,'端OD金剛+2本 SA3','下中P>OD金剛>引大K>OD溜め弾>中竜巻>弱昇竜>SA3',5850,4,3],
+['c9',2,'端OD金剛+4本 SA3','下中P>OD金剛>引大K>OD溜め弾>R下大P>CR下大P>中竜巻>弱昇竜>SA3',6019,'f',3],
+['c10',9,'シミー中KTC','中KTC(PC)>中竜巻',2260,0,0,'+42','詐欺飛び可'],
+['c11',2,'端DI 強金剛','下大P>強金剛>強竜巻',3150,0,0,'+31'],
+['c12',2,'端DI SA3','下大P>強金剛>弱昇竜>SA3',5000,0,3],
+['c13',2,'端DI フルSA1','下大P>OD金剛>引大K>OD溜め弾>R引大K>OD百鬼竜巻>SA1',4430,'f',1],
+['c14',2,'端DI フルSA2','下大P>OD金剛>引大K>OD溜め弾>R引大K>OD百鬼竜巻>SA2',4890,'f',2],
+['c15',2,'端DI フルSA3','下大P>OD金剛>引大K>OD溜め弾>R引大K>OD百鬼竜巻>弱昇竜>SA3',5858,'f',3],
+['c16',13,'スタン ノーゲージ','J大P>下大P>強金剛>強竜巻',2630,0,0,'+31'],
+['c17',13,'スタン SA3','J大P>下大P>OD金剛>引大K>OD溜め弾>R下大P>下大P>中竜巻>弱昇竜>SA3',5277,'f',3],
+['a1',15,'A 2本 SA無','下中K始動 2本SA無',3660,2,0,'','参考値'],
+['a2',15,'A 2本 SA1','下中K始動 2本SA1',4010,2,1,'','参考値'],
+['a3',15,'A 2本 SA2','下中K始動 2本SA2',4310,2,2,'','参考値'],
+['a4',15,'A 4本 SA無','下中K始動 4本SA無',4210,4,0,'','参考値'],
+['a5',15,'A 4本 SA1','下中K始動 4本SA1',4870,4,1,'','参考値'],
+['a6',15,'A 4本 SA2','下中K始動 4本SA2',5110,4,2,'','参考値'],
+['a7',15,'A フル SA3','下中K始動 フルSA3',6252,'f',3,'','参考値'],
+['b1',16,'B 2本 SA無','強灼火PC 2本SA無',4560,2,0,'','参考値'],
+['b2',16,'B 6本 SA無','強灼火PC 6本SA無',5025,6,0,'','参考値'],
+['b3',16,'B 6本 SA1','強灼火PC 6本SA1',5360,6,1,'','参考値'],
+['b4',16,'B 6本 SA2','強灼火PC 6本SA2',5795,6,2,'','参考値'],
+['b5',16,'B フル SA3','強灼火PC フルSA3',6955,'f',3,'','参考値'],
+['r1',17,'C 2本 SA無','弱始動 2本SA無',3420,2,0,'','参考値'],
+['r2',17,'C 3本 SA1','弱始動 3本SA1',4087,3,1,'','参考値'],
+['r3',17,'C 3本 SA2','弱始動 3本SA2',4547,3,2,'','参考値'],
+['r4',17,'C フル SA3','弱始動 フルSA3',5684,'f',3,'','参考値']
+];
+
+// テリー (71) / ケン (20) / ルーク (20): [catIdx, name, recipe, dmg, gauge, sa, plusF, memo]
+var TR=[
+[5,'立弱P クイックバーン','立弱P>クイックバーン',1020],
+[5,'立弱P 強ライジングSA3','立弱P>強ライジング>SA3',3260,0,3,'','初段キャンセル'],
+[5,'立弱P クイックSA3','立弱P>クイックバーン>SA3',3420,0,3,'','高ダメ'],
+[5,'立弱K 中バーン','立弱K>中バーン',1100,0,0,'+41','前ステ+11'],
+[5,'下弱K下弱P 中バーン','下弱K>下弱P>中バーン',1140,0,0,'+35'],
+[5,'弱 CR持続強ライジング','下弱K>下弱P>CR下弱P>下中P>立弱K>弱パワチャ持続>下弱P>立弱P>強ライジング',1466,3,0,'+27'],
+[5,'弱 CR SA1','下弱K>下弱P>CR下弱P>下強P>中パワチャ>SA1',1961,3,1],
+[5,'弱 SA2トリプル','下弱K>下弱P>SA2>派生×2',3700,0,2],
+[2,'端弱 リーサルSA3','下弱K>下弱P>CR下弱P>下強P>強パワチャ>ラウンドウェイブ>中パワチャ>弱ライジング1段>SA3',4074,3,3],
+[6,'立中P先端 持続','立中P先端>弱パワチャ持続>下弱P>立弱P>強ライジング',2440,0,0,'+27'],
+[6,'立中P CRクイック','立中P>CR下強P>強パワチャ>遅強クラック>クイックバーン',2833,3,0,'','前ステ投げ可'],
+[6,'立中P CR強ライジング','立中P>CR下強P>強パワチャ>遅強クラック>強ライジング',3001,3,0,'+27'],
+[14,'立中P CR SA3','立中P>CR下強P>強パワチャ>遅強クラック>強ライジング>SA3',4749,3,3],
+[14,'立中P フルSA3','立中P>CR下強P>強パワチャ>遅RW>R中P>CR立強P2>強バーン>SA3',5556,'f',3],
+[14,'立中P フルSA2','立中P>CR下強P>強パワチャ>遅RW>R中P>CR立強P2>中パワチャ>トリプル',5628,'f',2],
+[6,'立中K 持続','立中K>立弱K>弱パワチャ持続>下弱P>立弱P>強ライジング',2410,0,0,'+27'],
+[6,'下中P 中バーン','下中P>立弱K>中バーン',1700],
+[6,'下中P先端 持続','下中P>立弱K>弱パワチャ持続>下弱P>中バーン',2140],
+[6,'下中P ODパワチャ','下中P>ODパワチャ>強バーン',2240,2],
+[6,'ファイヤーキック強バーン','下中K・↓強K>強バーン',1620,0,0,'+41','主力基本'],
+[6,'ファイヤーキック遅ライジング','下中K・↓強K>強パワチャ>遅強ライジング',2030],
+[6,'ファイヤーキックODクラック','下中K・↓強K>ODクラック>強ライジング',2270,2,0,'+27'],
+[6,'ファイヤーキックOD SA1','下中K・↓強K>ODクラック>SA1',2620,2,1],
+[6,'ファイヤーキック SA1','下中K・↓強K>中パワチャ>SA1',2180,0,1],
+[6,'中足 CRクイック','下中K>CR下強P>強パワチャ>遅強クラック>クイックバーン',2281,3],
+[6,'中足 CR強ライジング','下中K>CR下強P>強パワチャ>遅強クラック>強ライジング',2417,3,0,'+27'],
+[14,'中足 CR SA3','下中K>CR下強P>強パワチャ>遅強クラック>強ライジング>SA3',4213,3,3],
+[6,'立中K(PC)','立中K(PC)>立強P1>強パワチャ>遅強クラック>強ライジング',3160,0,0,'+27'],
+[2,'端下中P(PC) Dリバ反撃','下中P(PC)>強パワチャ>強RW>中パワチャ>強ライジング',3450,0,0,'+27'],
+[2,'端下中P(PC) FK','下中P(PC)>ファイヤーキック>中クラック>強ライジング',2810,0,0,'+27'],
+[2,'端FK SA1×2','ファイヤーキック>SA1×2',3100,0,1,'','SA2超え'],
+[7,'立強P1 強バーン','立強P1>強パワチャ>強バーン',2160,0,0,'+41','最速安定'],
+[7,'立強P1 クイック','立強P1>強パワチャ>遅強クラック3H>クイックバーン',2460,0,0,'','起き攻め可'],
+[7,'立強P1 強ライジング','立強P1>強パワチャ>遅強クラック3H>強ライジング',2700,0,0,'','火力重視'],
+[7,'立強P1 RW運び','立強P1>強パワチャ>遅RW>R中P・強K・強K',3081,1],
+[7,'立強P1 ODウェイブ運び','立強P1>強パワチャ>ODウェイブ>前ステ>R下強P>強バーン',2924,3],
+[7,'立強P1 ODウェイブ火力','立強P1>強パワチャ>ODウェイブ>前ステ>R立強P2>強クラック3H>強ライジング',3213,3],
+[7,'立強P1 位置入替','立強P1>強パワチャ>中バーン空振り',1200,0,0,'','入替'],
+[7,'立強P2 CR','立強P2>CR立中K>立強P1>強パワチャ>遅強クラック>強ライジング',3040,3],
+[7,'立強P2 ツインSA1','立強P2>ツインゲイザー>R立中P>中パワチャ>SA1',5226,1,2,'','密着'],
+[7,'立強K(PC) 中バーン','立強K(PC)>中バーン',2080],
+[7,'立強K(PC) SA1','立強K(PC)>SA1',3080,0,1],
+[7,'立強K(PC) R運び','立強K(PC)>R中P・強K・強K',2746,1],
+[7,'立強K(PC) R SA1','立強K(PC)>R下中P>中パワチャ>SA1',3460,1,1],
+[2,'端立強P1 基本','立強P1>強パワチャ>RW>中パワチャ>強ライジング',3130,0,0,'+27'],
+[2,'端立強P1 SA3','立強P1>強パワチャ>RW>中パワチャ>弱ライジング>SA3',4980,0,3],
+[2,'端立強P1 R火力','立強P1>強パワチャ>RW>R下強P>中クラック>強ライジング',3396,1,0,'+27'],
+[2,'端立強P1 R SA3','立強P1>強パワチャ>RW>R下強P>中クラック>弱ライジング>SA3',5270,1,3],
+[2,'端下強P(PC) 基本','下強P(PC)>強パワチャ>強RW>中パワチャ>強ライジング',3690,0,0,'+27'],
+[2,'端下強P(PC) トリプル','下強P(PC)>強パワチャ>RW>ODバーン>トリプル',6200,2,2],
+[2,'端R下強P(PC) トリプル','R下強P(PC)>RW>立中P>CR下強P>強パワチャ>RW>中パワチャ>トリプル',6430,4,2],
+[2,'端立強P2 ツイン','立強P2>ツインゲイザー>遅強ライジング',4710,0,2],
+[2,'端立強K(PC) 中クラック','立強K(PC)>立中P>中クラック>強ライジング',3410,0,0,'+27'],
+[2,'端立強K(PC) ツイン','立強K(PC)>ツインゲイザー>強ライジング',4990,0,2],
+[2,'端立強P1 SA1×2','立強P1>強パワチャ>RW>SA1×2',4520,0,1],
+[18,'中央R前強P','R前強P>下中P>強ライジング',2440,1],
+[18,'端R前強P','R前強P>下中P>中パワチャ>強ライジング',2820,1],
+[18,'J強K ファイヤーキック','J強K>ファイヤーキック>強バーン',2420],
+[18,'J強K 立強P1','J強K>立強P1>強パワチャ>遅強クラック>強ライジング',3120],
+[2,'端J強K 基本','J強K>立強P1>強パワチャ>RW>強ライジング',3250],
+[2,'端J強K SA3','J強K>立強P1>強パワチャ>RW>弱ライジング>SA3',5070,0,3],
+[2,'端J強K フルSA2','J強K>立強P1>強パワチャ>RW>R下強P>中クラック>ODクイック>トリプル',6008,3,2],
+[10,'中央DIクリーン','立強P1>強パワチャ>遅強クラック>強ライジング',2900],
+[10,'端DIクリーン','立強P1>強パワチャ>RW>強ライジング',3030],
+[3,'壁ドンG 基本','下強P>中クラック>強ライジング',2192],
+[3,'壁ドンG SA3','下強P>中クラック>弱ライジング>SA3',4000,0,3],
+[3,'壁ドンG トリプル','下強P>中パワチャ>トリプル',4176,0,2],
+[3,'壁ドンG ツイン','下強P>中パワチャ>ツイン>強ライジング',3488,0,2],
+[13,'スタン ODバーン','強パワチャ>遅ODバーン>ツイン>中クラック>強ライジング',4380,2,2],
+[13,'スタン 最大トリプル','前ステ×2>垂J強K>下強P>ODウェイブ>立中P>CR下強P>強パワチャ>RW>中パワチャ>トリプル',5999,'f',2,'','ヒット時5999'],
+[18,'パリィR 最大トリプル','R下強P(PC)>RW>下強P>ODウェイブ>立中P>CR下強P>強パワチャ>RW>R下強P>中パワチャ>トリプル',6993,'f',2,'','理論最大']
+];
+
+var KN=[
+[5,'下弱K 弱迅雷','下弱K>下弱P>弱迅雷>下派生',1100,0,0,'','固め・削り'],
+[5,'下弱K 中竜巻','下弱K>下弱P>中竜巻',1280,0,0,'','運び'],
+[5,'下弱K 強昇龍','下弱K>下弱P>強昇龍',1500],
+[5,'下弱K SA3','下弱K>下弱P>弱昇龍>SA3',3400,0,3],
+[5,'小技R運び','下弱P×2>R下弱P>引中K>強竜巻',1750,3],
+[6,'中PTC 奮迅強竜巻','中P>大P>奮迅>強竜巻',2350,0,0,'','定番運び'],
+[6,'中PTC 奮迅強昇龍','中P>大P>奮迅>強昇龍',2450],
+[6,'中PTC 奮迅強龍尾','中P>大P>奮迅>強龍尾',2300,0,0,'','入替'],
+[6,'中足R 強竜巻','下中K>R大P>中P>大P>奮迅>強竜巻',2400,3],
+[6,'中足R 強龍尾','下中K>R大P>中P>大P>奮迅>強龍尾',2400,3,0,'','入替'],
+[6,'中足R SA1','下中K>R大P>強迅雷>中派生>SA1',2900,3,1],
+[14,'中足R SA3','下中K>R大P>中P>大P>奮迅>強昇龍>SA3',4300,3,3],
+[14,'中足フル SA3','下中K>R大P>R下大P>中P>大P>奮迅>強昇龍>SA3',4900,'f',3],
+[7,'無敵ガード定番','大P(PC)>奮迅急停止>中P>大P>奮迅>強竜巻',2950],
+[7,'端背負い入替','大P(PC)>奮迅急停止>中P>大P>奮迅>強龍尾',2800],
+[14,'大P(PC) 3本SA3','大P(PC)>奮迅急停止>大P>R中P>大P>奮迅>強昇龍>SA3',5500,3,3],
+[2,'端基本','中P>大P>強迅雷>強派生>強昇龍',2900],
+[2,'端SA2','中P>大P>強迅雷>強派生>SA2',4150,0,2],
+[2,'端OD迅雷 SA3','下大P>OD迅雷>強派生>弱昇龍>SA3',5200,2,3],
+[10,'中央DI','前歩き>大P>奮迅>強竜巻',2700]
+];
+
+var LK=[
+[5,'下弱K 強アッパー','下弱K>下弱P>強アッパー',1450,0,0,'','安定'],
+[5,'下弱K 中サンド','下弱K>下弱P>中サンド',1100],
+[5,'下弱K SA3','下弱K>下弱P>弱ナックル>SA3',3450,0,3],
+[5,'小技R運び','下弱K>下弱P>R下弱P>下大P>弱Jナックル>強アッパー',1850,3],
+[6,'下中P 中ナックル','下中P>中ナックル',1600,0,0,'','通常版'],
+[6,'下中P Jナックル','下中P>中Jナックル>強ナックル',2150,0,0,'','ジャスト版'],
+[6,'下中P JナックルSA1','下中P>中Jナックル>SA1',2800,0,1],
+[6,'中足R ジャスト','下中K>R下大P>強Jナックル>弱Jナックル>強アッパー',2600,3],
+[6,'中足R 安定','下中K>R下大P>強アッパー',2100,3],
+[6,'中足R SA1','下中K>R下大P>中Jナックル>SA1',3050,3,1],
+[6,'中足R SA2','下中K>R下大P>中Jナックル>SA2',3700,3,2],
+[14,'中足フル SA3','下中K>R大P>R下大P>強Jナックル>弱Jナックル>強アッパー>SA3',4800,'f',3],
+[7,'大P(PC) ジャスト','大P(PC)>下大P>強Jナックル>弱Jナックル>強アッパー',3200],
+[7,'大P(PC) 安定','大P(PC)>下大P>強アッパー',2550],
+[7,'大P(PC) ODナックル','大P(PC)>下大P>ODナックル>中Jナックル>強アッパー',3550,2],
+[14,'大P(PC) SA3','大P(PC)>下大P>強Jナックル>弱Jナックル>強アッパー>SA3',5150,0,3],
+[2,'端ジャスト基本','下大P>強Jナックル>弱Jナックル>強アッパー',3050],
+[2,'端ODナックル SA3','下大P>ODナックル>弱Jナックル>強アッパー>SA3',5250,2,3],
+[2,'端SA2','下大P>強Jナックル>弱Jナックル>SA2',4150,0,2],
+[10,'中央DI ジャスト','前歩き>下大P>強Jナックル>弱Jナックル>強アッパー',3050]
+];
+
+function exAW(){
+  var o=[];
+  for(var i=0;i<AW.length;i++){
+    var r=AW[i],s=r[0],sa=r[1],g=r[2];
+    o.push(mk('aw_'+s.toLowerCase()+'_'+sa+'_'+g,'akuma',s==='A'?3:4,s+' '+(sa?'SA'+sa:'SA無')+' '+(g==='f'?'フル':g+'本'),r[4],r[3],gv(g),sa,r[5],r[6]==='b'?'基準コンボ':(r[6]?'基準比 +'+r[6]:''),s,0));
+  }
+  return o;
+}
+function exAC(){
+  var o=[];
+  for(var i=0;i<AC.length;i++){
+    var r=AC[i];
+    o.push(mk('ac_'+r[0],'akuma',r[1],r[2],r[3],r[4],gv(r[5]),r[6],r[7],r[8],'',0));
+  }
+  return o;
+}
+function exSeq(ch,pre,rows,est){
+  var o=[];
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    o.push(mk(pre+(i+1),ch,r[0],r[1],r[2],r[3],gv(r[4]),r[5],r[6],r[7],'',est));
+  }
+  return o;
+}
+function allDef(){return exAW().concat(exAC(),exSeq('terry','tr_',TR,0),exSeq('ken','kn_',KN,1),exSeq('luke','lk_',LK,1));}
+
+var OS={akuma:['すべて','有利F別','中央','画面端','ラッシュ'],terry:['すべて','中央','SA・CA','画面端'],ken:['すべて','中央','画面端','ラッシュ'],luke:['すべて','中央','画面端','ラッシュ']};
+// [ocIdx, f, area, ender, items, jumps, est]
+var OKI={
+akuma:[
+[0,'+4','共通','しゃがみ弱P持続重ね',['ガード±0 / ヒット+6']],
+[0,'+5','共通','立ち弱P持続重ね / 投げ持続',['ガード+1 / ヒット+6','投げ持続重ね']],
+[0,'+7','共通','しゃがみ中P最持続重ね',['ガード+1 / ヒット+8']],
+[0,'+8','共通','立ち中P最持続重ね',['ガード+4 / ヒット+7']],
+[0,'+9','共通','立ち中K持続重ね',['ガード±0 / ヒット+6 / 起きリバ詐欺']],
+[0,'+10','共通','立ち中K持続重ね',['ガード+1 / ヒット+7 / 起きリバ詐欺']],
+[0,'+12','共通','立ち強P最持続重ね',['ガード+1 / ヒット+7']],
+[0,'+13','共通','前強P最持続重ね',['ガード±0 / ヒット+7']],
+[0,'+14','共通','前強P持続重ね',['ガード-1 / ヒット+6']],
+[0,'+23','共通','前中P持続重ね',['ヒット+5 / ガード+1','立弱K空振り → +5へ'],['+5']],
+[0,'+30','共通','生ラッシュ › 前中P',['最速でぴったり重なる','中央でも慣性で届きやすい']],
+[0,'+31','画面端','溜め豪波動拳重ね',['ガード投げ間合い+2 / ヒットで浮き追撃可','立弱P×2 or 下中P → +9 / 下弱P›立弱P → +8'],['+9','+8']],
+[0,'+32','画面端','溜め豪波動拳重ね',['ガード投げ間合い+2 / ヒット追撃可','アムネジア・弾無敵なしSA1対策']],
+[0,'+37','画面端','下弱P空振り → +23へ',['+23のセットプレイへ移行'],['+23']],
+[0,'+39','画面端','下弱K空振り → +23へ',['+23のセットプレイへ移行'],['+23']],
+[0,'+42','共通','前J強攻撃（詐欺飛び）',['ガード仕込みで6F以下詐欺飛び']],
+[0,'+47','中央','中百鬼潜影 / 強百鬼潜影',['中百鬼：その場受身でギリ投げ間合い外+2','強百鬼：後ろ受身で投げ間合い+2（その場は入替）']],
+[1,'+37','中央','弱竜巻 › 下大K',['基本はパリィラッシュ起き攻め']],
+[1,'+47','中央','強金剛灼火〆',['前ステ×2で+9（後ろ受身は距離注意）','体感歩き投げが3F目に埋まる'],['+9','+47']],
+[1,'+41','中央','中竜巻〆',['端到達時は立強P空振り → +10'],['+10']],
+[1,'+38','中央','弱豪昇龍拳〆',['前ステ › 前歩きで投げが埋まる']],
+[1,'+30','中央','強昇龍拳 / SA3・CA',['SA3/CA/瞬獄殺 › 生R立中P（持続H+10/G+7）'],['+30']],
+[2,'+32','画面端','弱竜巻 › 強竜巻（遅れで+31）',['下弱K›立弱P空振り：+7','下弱P×2空振り：+8','下中P空振り：+10','立中P空振り：+12'],['+7','+8','+10','+12']],
+[2,'+31','画面端','OD金剛›下大P›弱弾›強竜巻',['立中K空振り → +5'],['+5','+31']],
+[2,'+28','画面端','前投げ',['前ステ+9 / 前歩き体感投げ可'],['+9']],
+[2,'+38','画面端','弱豪昇龍拳（端）',['下弱K空振り(+22) › 弱豪波動（G+3/H+7）']],
+[2,'+30','画面端','強豪昇龍拳（端）',['立中P空振り → +10'],['+10']],
+[2,'+35','画面端','引強K›溜め弾›強竜巻 / 前強PTC',['下弱K›立弱P空振り → +10'],['+10']],
+[2,'+34','画面端','強竜巻地上ヒット（端）',['前ステ+15 / 下中P+12 / 立中K+8'],['+12','+8']],
+[3,'R中P','中央・端','ラッシュ中P',['H+8 / G+5：投げ・シミー・遅らせ打撃']],
+[3,'R中段','中央・端','ラッシュ中段',['H+7 / G+3：中K›中竜巻/強竜巻']],
+[3,'R下弱K','中央・端','ラッシュ下弱K',['H+7 / G+1：投げ・打撃・シミー']]
+],
+terry:[
+[1,'前投げ','中央','前投げ › パリィラッシュ',['中央の後ろ受身には投げ埋め不可']],
+[1,'2強K','中央','通常+32 / PC+47',['通常+32：強バーン持続密着+2','PC+47：前Jスカし着地+4 / 立弱P空振り›強バーン+3 / 前ステ×2›立中K']],
+[1,'中バーン','中央','中バーンナックル（+30〜42）',['中距離：ラッシュ中P/投げ/様子見','近距離：前ステ›微歩き立中K/投げ']],
+[1,'+41','中央','ファイヤーキック › 中バーン',['前ステ×2で投げ間合い+3']],
+[1,'ライジング','中央','弱+33 / 中+25 / 強・OD+27',['高度で微増。OD版は遠吹き飛ばしで投げ不可']],
+[1,'ダンク','中央','パワーダンク（+22〜25）',['前ステ+3〜6（+6なら歩き投げ埋まる）']],
+[1,'強バーン','中央','強バーンナックル',['根本前ステ+9（投げ・シミー）','先端前ステ›中バーン先端でG+1']],
+[1,'パワチャ〆','中央','強パワチャ › 強バーン',['前ステ×2で密着+6（下中P持続›下中P）','立弱P空振り›強バーンでG+2']],
+[4,'SA3','中央・端','SA3 ライジングファング',['ラッシュ投げ（体感）/ 前ステ+3（コパン間合い外）']],
+[4,'CA','中央・端','CA（残体力25%以下）',['前ステ›ラッシュ下中P（H+11/G+5）','発生8F以下の無敵技が確定するため注意']],
+[2,'前投げ','画面端','前投げ（端）',['前ステ+3 / ラッシュ立強P(H+8/G+5) / 前歩き様子見']],
+[2,'中バーン','画面端','中バーン〆（端）',['ラウンドウェイブ重ね+7（簡単・強い）','下中P空振り(+7)›下中P持続（H+7/G+1）']],
+[2,'ライジング','画面端','ライジング〆（端）',['ラウンドウェイブ重ねが安定して埋まる']],
+[2,'SA1','画面端','SA1 バスターウルフ',['地上+22 / 空中+30〜44']],
+[2,'SA2','画面端','SA2 パワーゲイザー',['+24〜28 / 地上ヒット前ステ+5']]
+],
+ken:[
+[1,'強竜巻','中央','奮迅強竜巻〆（目安）',['運び優秀。前ステ・ラッシュから択'],0,1],
+[1,'強龍尾','中央','奮迅強龍尾〆（目安）',['端背負いの位置入替用'],0,1],
+[2,'昇龍〆','画面端','強迅雷›昇龍〆（目安）',['打撃・柔道・シミーの3軸'],0,1],
+[3,'R中P','中央・端','ラッシュ中P / 下弱K（目安）',['ガード有利から迅雷固め・投げ'],0,1]
+],
+luke:[
+[1,'強アッパー','中央','Jナックル›強アッパー（目安）',['運び・火力優秀。前ステ・ラッシュから択'],0,1],
+[2,'端〆','画面端','端アッパー / Jナックル（目安）',['端の柔道・打撃・シミー展開'],0,1],
+[3,'R中P','中央・端','ラッシュ中P / 下弱K（目安）',['有利フレームからの打撃・投げ'],0,1]
+]};
+
+var MEMO={
+akuma:[
+['壁ドン A/B 比較',['A＝ガード貼り付け（2強P波動強竜巻 2,304基準）','B＝ヒット貼り付け（遅らせ2強P波動強竜巻 2,970基準）'],1],
+['対空の使い分け',['近めの飛び：弱昇竜 › 前ステ×2でノーゲージ起き攻め','遠目の飛び：強昇竜 › ラッシュ起き攻め','待ち構え対空：引大K › 1段溜め弱弾 › R引大K › 中竜巻 › 強昇竜','空対空：J中P（OD空竜巻・端OD斬空リーサル6,014）','遠目：大K › 中竜巻']],
+['実戦メモ・注意点',['端の弱昇竜は低めで拾うと+37、高めで+39（安定は低め統一）','壁ドン後の弱弾はヒット時は最速だと外れるため微溜め','SA2は壁ドン前（通常技・OD金剛キャンセル）に当てる']]
+],
+terry:[
+['基本方針',['中央は可能な限りバーンナックル〆でノーゲージ起き攻め','画面端はラウンドウェイブ重ねが簡単で強い']],
+['技術・小ネタ',['立強Pは1段目の方が硬直が長く強パワチャが繋がる（2段目は不可）','弱パワチャ持続当ては+4で下弱Pが繋がる','パワーゲイザー原作コマンド：↓↙←↙→＋中K＋強P','CA前ステ→ラッシュには8F以下無敵技が確定するため注意']]
+],
+ken:[['特徴・メモ（目安）',['奮迅急停止・強竜巻で中央から大幅運び','強龍尾・SA1で端背負いの位置入替','画面端は柔道・シミー・迅雷の3軸']]],
+luke:[['特徴・メモ（目安）',['ジャストナックルで火力と運びが大きく伸びる','安定重視は強アッパー〆の妥協ルートを使用','ダメージ・フレームは目安値のため必要に応じて編集してください']]]
+};
+
+var PAL={
+akuma:['弱P,下弱P,弱K,下弱K,中P,下中P,中K,下中K,大P,下大P,大K,下大K,J中P,J大P,J大K','前中P,前大P,引大K,中PTC,前ステ,前歩き,前投げ,後投げ,阿修羅','弱弾,中弾,強弾,OD弾,弱昇竜,中昇竜,強昇竜,OD昇竜,弱竜巻,中竜巻,強竜巻,OD竜巻,弱金剛,中金剛,強金剛,OD金剛,弱百鬼,中百鬼,強百鬼,OD百鬼,弱斬空,OD斬空,溜め弱弾,OD溜め弾','R,CR,前J,DI,PC,CH,持続,壁ドン','SA1,空中SA1,SA2,SA3,CA,瞬獄殺'],
+terry:['立弱P,下弱P,立弱K,下弱K,立中P,下中P,立中K,下中K,立強P1,立強P2,下強P,立強K,J強K','ファイヤーキック,前強P,中P・強K・強K,前ステ,前歩き,前投げ,後投げ','弱ウェイブ,中ウェイブ,強ウェイブ,ODウェイブ,弱バーン,中バーン,強バーン,ODバーン,弱パワチャ,中パワチャ,強パワチャ,ODパワチャ,弱クラック,中クラック,強クラック,ODクラック,弱ライジング,中ライジング,強ライジング,ODライジング,ラウンドウェイブ,クイックバーン,ODクイック,ダンク','R,CR,前ステ,DI,PC,持続,壁ドン,入替','SA1,SA2,ツイン,トリプル,SA3,CA'],
+ken:['弱P,下弱P,弱K,下弱K,中P,下中P,中K,下中K,大P,下大P,大K,下大K,J中P','引中K,引大K,前大K,奮迅,奮迅急停止,前ステ,前投げ,後投げ','弱波動,中波動,強波動,OD波動,弱昇龍,中昇龍,強昇龍,OD昇龍,弱竜巻,中竜巻,強竜巻,OD竜巻,弱龍尾,中龍尾,強龍尾,OD龍尾,弱迅雷,中迅雷,強迅雷,OD迅雷,下派生,中派生,強派生','R,CR,前J,DI,PC,CH,持続,壁ドン','SA1,SA2,SA3,CA'],
+luke:['弱P,下弱P,弱K,下弱K,中P,下中P,中K,下中K,大P,下大P,大K,下大K,J大P','前中P,前強P,DDT,前ステ,前投げ,後投げ','弱サンド,中サンド,強サンド,ODサンド,弱アッパー,中アッパー,強アッパー,ODアッパー,弱ナックル,中ナックル,強ナックル,ODナックル,弱Jナックル,中Jナックル,強Jナックル,ODJナックル','R,CR,前J,DI,PC,CH,持続,壁ドン','SA1,SA2,SA3,CA']
+};
+
+var S={ch:'akuma',tab:'combo',mh:10000,hp:10000,ca:false,cs:[],ko:false,fo:false,fc:'all',fg:'all',fsa:'all',fq:'',ws:'A',wsa:'all',os:'すべて',oq:'',ohl:'',eid:null,mch:'akuma',mg:0,msa:'none',msd:'',pt:0,tt:null};
+
+function toast(m){var el=$('toast');el.textContent=m;el.classList.remove('hide');clearTimeout(S.tt);S.tt=setTimeout(function(){el.classList.add('hide');},1700);}
+function save(){ls(K_C,JSON.stringify(S.cs));}
+function normC(r){
+  if(!r||typeof r!=='object')return null;
+  var ch=CH.indexOf(r.char)>=0?r.char:(r.char==='Cテリー'?'terry':r.char==='Cケン'?'ken':r.char==='Cルーク'?'luke':'akuma');
+  var d=(r.dmg===null||r.dmg===undefined||r.dmg==='')?null:+r.dmg;
+  return{id:r.id?String(r.id):('u_'+Date.now()+'_'+Math.random().toString(36).slice(2,6)),char:ch,cat:String(r.cat||r.sit||'中央'),name:String(r.name||r.label||'コンボ'),recipe:nr(r.recipe),dmg:(d!==null&&!isNaN(d))?d:null,gauge:ng(r.gauge),sa:ns(r.sa),plusF:String(r.plusF||r.oki||''),memo:String(r.memo||r.note||''),side:String(r.side||r.wallType||''),est:!!r.est};
+}
+function addMiss(arr,defs){
+  var m={},a=0,i;
+  for(i=0;i<arr.length;i++)m[arr[i].id]=1;
+  for(i=0;i<defs.length;i++)if(!m[defs[i].id]){arr.push(defs[i]);m[defs[i].id]=1;a++;}
+  return a;
+}
+function markSeeds(){for(var i=0;i<FS.length;i++)ls(FS[i],'1');}
+function load(){
+  var c=lg(K_CH);if(c&&CH.indexOf(c)>=0)S.ch=c;
+  var mh=+lg(K_MH);if(MHS.indexOf(mh)>=0)S.mh=mh;
+  var hv=lg(K_HP);S.hp=(hv!==null&&hv!==''&&!isNaN(+hv))?Math.max(0,Math.min(S.mh,+hv)):S.mh;
+  S.ca=(lg(K_CA)==='1');
+  var ws=lg(K_W);if(ws==='A'||ws==='B')S.ws=ws;
+  var p=[],raw=lg(K_C),i;
+  if(raw){try{var arr=JSON.parse(raw);if(Array.isArray(arr))for(i=0;i<arr.length;i++){var it=normC(arr[i]);if(it)p.push(it);}}catch(e){}}
+  if(!p.length){S.cs=allDef();save();markSeeds();}
+  else{
+    S.cs=p;
+    var dirty=0,seeds=[exAC,exAW,function(){return exSeq('terry','tr_',TR,0);},function(){return exSeq('ken','kn_',KN,1);},function(){return exSeq('luke','lk_',LK,1);}];
+    for(i=0;i<FS.length;i++)if(lg(FS[i])!=='1'){if(addMiss(S.cs,seeds[i]())>0)dirty=1;ls(FS[i],'1');}
+    if(dirty)save();
+  }
+}
+
+function eff(c){if(c.dmg===null||isNaN(c.dmg))return{v:null,b:0};var b=(S.ca&&c.sa==='3')?1:0;return{v:c.dmg+(b?250:0),b:b};}
+function hlRec(r){
+  var ps=esc(r).split(' › '),o=[];
+  for(var i=0;i<ps.length;i++){
+    var p=ps[i];
+    o.push(/(SA[123]|CA|瞬獄殺|ツイン|トリプル)/.test(p)?'<span class="hs">'+p+'</span>':(/OD/.test(p)?'<span class="ho">'+p+'</span>':(/^(R|CR|ラッシュ)/.test(p)?'<span class="hr">'+p+'</span>':p)));
+  }
+  return o.join('<span class="sep">›</span>');
+}
+
+function rHpBar(){
+  var pct=S.mh>0?Math.max(0,Math.min(100,S.hp/S.mh*100)):0;
+  $('hpText').textContent=fmt(S.hp)+' / '+fmt(S.mh);
+  $('maxBtn').textContent='上限 '+fmt(S.mh);
+  var f=$('hpFill');f.style.width=pct+'%';sc(f,'low',pct<=25);
+  var h=$('hpHdl');h.style.left=pct+'%';h.style.transform='translateX(-'+pct+'%)';
+  var r=$('hpRef');r.setAttribute('aria-valuemax',S.mh);r.setAttribute('aria-valuenow',S.hp);
+  var sw=$('caSw');sc(sw,'on',S.ca);sw.setAttribute('aria-checked',String(S.ca));
+}
+function rHpJumps(){
+  var ps=[25,50,75,100],h='';
+  for(var i=0;i<4;i++){var p=ps[i],v=Math.round(S.mh*p/100);h+='<button type="button" class="hj'+(p===25?' cj':'')+'" data-hp="'+v+'">'+(p===25?'25% CA':p+'%')+' ('+fmt(v)+')</button>';}
+  $('hpJumps').innerHTML=h;
+}
+function uKo(){
+  var cards=document.querySelectorAll('#cList .cc'),cnt=0,i,v,ko;
+  for(i=0;i<cards.length;i++){v=cards[i].getAttribute('data-e');ko=(v!==''&&+v>=S.hp);sc(cards[i],'is-ko',ko);if(ko)cnt++;}
+  var wrs=document.querySelectorAll('#wallP .wr');
+  for(i=0;i<wrs.length;i++){v=wrs[i].getAttribute('data-e');sc(wrs[i],'is-ko',v!==''&&+v>=S.hp);}
+  $('koPill').textContent='KO '+cnt+'件';
+}
+function rChars(){
+  var cnt={akuma:0,terry:0,ken:0,luke:0},i,h='';
+  for(i=0;i<S.cs.length;i++)if(cnt[S.cs[i].char]!==undefined)cnt[S.cs[i].char]++;
+  for(i=0;i<4;i++){var k=CH[i];h+='<button type="button" class="cbtn'+(S.ch===k?' on':'')+'" data-ch="'+k+'">'+CL[k]+'<span class="ccnt">('+cnt[k]+')</span></button>';}
+  $('charSeg').innerHTML=h;
+}
+function rCats(){
+  var s={},l=[],i,o='<option value="all">すべて</option>';
+  function add(v){if(v&&!s[v]){s[v]=1;l.push(v);}}
+  for(i=0;i<CATS.length;i++)add(CATS[i]);
+  for(i=0;i<S.cs.length;i++)if(S.cs[i].char===S.ch)add(S.cs[i].cat);
+  for(i=0;i<l.length;i++)o+='<option value="'+esc(l[i])+'">'+esc(l[i])+'</option>';
+  var el=$('fCat');el.innerHTML=o;el.value=(s[S.fc]||S.fc==='all')?S.fc:(S.fc='all');
+}
+function wDiff(row){
+  var os=(row.side==='A')?'B':'A',er=eff(row).v;
+  if(er===null)return null;
+  for(var i=0;i<S.cs.length;i++){
+    var c=S.cs[i];
+    if(c.char==='akuma'&&c.side===os&&c.sa===row.sa&&c.gauge===row.gauge){var eo=eff(c).v;return eo===null?null:er-eo;}
+  }
+  return null;
+}
+function rWall(){
+  var p=$('wallP');
+  if(!(S.ch==='akuma'&&(S.fc==='壁ドン(ガード)'||S.fc==='壁ドン(ヒット)'))){p.classList.add('hide');return;}
+  p.classList.remove('hide');
+  var pw=p.querySelector('.wl'),ps=pw?pw.scrollTop:0,saA=['all','none','1','2','3'],st='',lh='',opp=(S.ws==='A')?'B':'A',i;
+  for(i=0;i<5;i++){var s=saA[i];st+='<button type="button" class="stb'+(S.wsa===s?' on':'')+'" data-wsa="'+s+'">'+(s==='all'?'すべて':s==='none'?'SAなし':'SA'+s)+'</button>';}
+  for(i=0;i<S.cs.length;i++){
+    var c=S.cs[i];
+    if(c.char!=='akuma'||c.side!==S.ws||(S.wsa!=='all'&&c.sa!==S.wsa))continue;
+    var e=eff(c),ko=(e.v!==null&&e.v>=S.hp),d=wDiff(c);
+    lh+='<button type="button" class="wr'+(ko?' is-ko':'')+'" data-e="'+(e.v===null?'':e.v)+'" data-jmp="'+esc(c.id)+'">'+
+      '<div class="wlf"><div class="wm"><span class="b bdg">'+fg(c.gauge)+'</span>'+(c.sa!=='none'?'<span class="b bsa">SA'+c.sa+'</span>':'')+(e.b?'<span class="b bca">CA</span>':'')+'<span class="b bko">KO</span></div><div class="wrc">'+esc(c.recipe)+'</div></div>'+
+      '<div class="wrt"><div class="wdg">'+(e.v!==null?fmt(e.v):'—')+'</div>'+(d===null?'':'<span class="wdf '+(d>0?'up':d<0?'dn':'')+'">対'+opp+' '+(d>0?'+':'')+d+'</span>')+'</div></button>';
+  }
+  p.innerHTML='<div class="wh"><span class="wt">壁ドン A/B 比較（各18件）</span><span style="font-size:11px;color:var(--tx3)">タップで該当カードへ</span></div>'+
+    '<div class="wseg"><button type="button" class="wbtn'+(S.ws==='A'?' on':'')+'" data-ws="A">A ガード貼付</button><button type="button" class="wbtn'+(S.ws==='B'?' on':'')+'" data-ws="B">B ヒット貼付</button></div>'+
+    '<div class="sat">'+st+'</div><div class="wl">'+(lh||'<div class="emp">該当なし</div>')+'</div>';
+  var wl=p.querySelector('.wl');if(wl)wl.scrollTop=ps;
+}
+function rCombos(){
+  rCats();rWall();
+  var q=S.fq.trim().toLowerCase(),h='',n=0,kc=0,i;
+  for(i=0;i<S.cs.length;i++){
+    var c=S.cs[i];
+    if(c.char!==S.ch)continue;
+    if(S.fc!=='all'&&c.cat!==S.fc)continue;
+    if(S.fg!=='all'&&(S.fg==='full'?c.gauge!=='full':c.gauge!==+S.fg))continue;
+    if(S.fsa!=='all'&&c.sa!==S.fsa)continue;
+    if(q&&(c.name+' '+c.recipe+' '+c.memo+' '+c.cat+' '+c.plusF).toLowerCase().indexOf(q)<0)continue;
+    var e=eff(c),ko=(e.v!==null&&e.v>=S.hp);
+    if(S.ko&&!ko)continue;
+    n++;if(ko)kc++;
+    h+='<article class="card cc'+(ko?' is-ko':'')+'" data-e="'+(e.v===null?'':e.v)+'" data-cid="'+esc(c.id)+'">'+
+      '<div class="ct"><div class="ctw"><div class="cb"><span class="b">'+esc(c.cat)+'</span>'+
+      (c.side==='A'?'<span class="b bwa">A ガード貼付</span>':c.side==='B'?'<span class="b bwb">B ヒット貼付</span>':'')+
+      '<span class="b bdg">'+fg(c.gauge)+'</span>'+(c.sa!=='none'?'<span class="b bsa">SA'+c.sa+'</span>':'')+
+      (c.plusF?'<button type="button" class="bf" data-of="'+esc(c.plusF)+'">'+esc(c.plusF)+'</button>':'')+
+      (c.est?'<span class="b bes">目安</span>':'')+'</div><div class="cn">'+esc(c.name)+'</div></div>'+
+      '<div class="cdb"><div class="cdl"><span class="b bko">KO</span>'+(e.b?'<span class="b bca">CA</span>':'')+'<span class="cd'+(e.b?' ca':'')+'">'+(e.v!==null?fmt(e.v):'—')+'</span></div></div></div>'+
+      '<div class="cr">'+hlRec(c.recipe)+'</div>'+
+      '<div class="cf"><div class="cm">'+esc(c.memo)+'</div><div class="ca-b"><button type="button" class="ab" data-ed="'+esc(c.id)+'">編集</button><button type="button" class="ab del" data-dl="'+esc(c.id)+'">削除</button></div></div></article>';
+  }
+  $('cntTx').textContent=n+'件';$('koPill').textContent='KO '+kc+'件';
+  sc($('koBtn'),'on',S.ko);sc($('fltBtn'),'on',S.fo);sc($('fltP'),'hide',!S.fo);
+  $('cList').innerHTML=h||'<div class="emp">条件に合うコンボがありません</div>';
+}
+function rOki(){
+  var subs=OS[S.ch]||['すべて'],sh='',h='',q=S.oq.trim().toLowerCase(),list=OKI[S.ch]||[],i,j;
+  if(subs.indexOf(S.os)<0)S.os='すべて';
+  for(i=0;i<subs.length;i++)sh+='<button type="button" class="chip'+(S.os===subs[i]?' on':'')+'" data-os="'+esc(subs[i])+'">'+esc(subs[i])+'</button>';
+  $('oSubs').innerHTML=sh;
+  for(i=0;i<list.length;i++){
+    var r=list[i],cat=OC[r[0]];
+    if(S.os!=='すべて'&&cat!==S.os)continue;
+    if(q&&(r[1]+' '+r[2]+' '+r[3]+' '+r[4].join(' ')).toLowerCase().indexOf(q)<0)continue;
+    var hl=(S.ohl&&r[0]===0&&r[1]===S.ohl),li='',jp='';
+    for(j=0;j<r[4].length;j++)li+='<li>'+esc(r[4][j])+'</li>';
+    if(r[5])for(j=0;j<r[5].length;j++)jp+='<button type="button" class="oj" data-of="'+esc(r[5][j])+'">'+esc(r[5][j])+'を見る</button>';
+    h+='<article class="card oc'+(hl?' hl':'')+'"><div class="oh"><span class="of">'+esc(r[1])+'</span><span class="oa">'+esc(r[2])+'</span>'+(r[6]?'<span class="b bes">目安</span>':'')+'<span class="oe">'+esc(r[3])+'</span></div><ul class="ol">'+li+'</ul>'+(jp?'<div>'+jp+'</div>':'')+'</article>';
+  }
+  $('oList').innerHTML=h||'<div class="emp">該当する起き攻めがありません</div>';
+}
+function rMemo(){
+  var ms=MEMO[S.ch]||[],h='',i,j;
+  for(i=0;i<ms.length;i++){
+    var m=ms[i],li='';
+    for(j=0;j<m[1].length;j++)li+='<li>'+esc(m[1][j])+'</li>';
+    h+='<section class="card mc"><div class="mt"><span>'+esc(m[0])+'</span>'+(m[2]?'<button type="button" class="lbtn" data-ow="1">壁ドン A/B 比較を開く ›</button>':'')+'</div><ul class="ol">'+li+'</ul></section>';
+  }
+  $('mList').innerHTML=h;
+}
+function swTab(t){
+  S.tab=t;
+  var bs=document.querySelectorAll('.tbtn');
+  for(var i=0;i<bs.length;i++)sc(bs[i],'on',bs[i].getAttribute('data-tab')===t);
+  sc($('pCombo'),'hide',t!=='combo');sc($('pOki'),'hide',t!=='oki');sc($('pMemo'),'hide',t!=='memo');
+  if(t==='combo')rCombos();else if(t==='oki')rOki();else rMemo();
+}
+function sScroll(el){if(!el||!el.scrollIntoView)return;try{el.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){try{el.scrollIntoView();}catch(_){}}}
+function jmpOki(f){
+  if(!f)return;
+  var ex=0,l=OKI.akuma;
+  if(S.ch==='akuma')for(var i=0;i<l.length;i++)if(l[i][0]===0&&l[i][1]===f){ex=1;break;}
+  if(ex){S.os='有利F別';S.oq='';$('oQ').value='';S.ohl=f;}else{S.os='すべて';S.oq=f;$('oQ').value=f;S.ohl='';}
+  swTab('oki');
+  setTimeout(function(){
+    sScroll($('oList').querySelector('.oc.hl')||$('oList').querySelector('.oc'));
+    setTimeout(function(){S.ohl='';var h=document.querySelectorAll('.oc.hl');for(var j=0;j<h.length;j++)h[j].classList.remove('hl');},1500);
+  },40);
+}
+function setHpX(x){
+  var rc=$('hpRef').getBoundingClientRect();if(!rc.width)return;
+  var rt=Math.max(0,Math.min(1,(x-rc.left)/rc.width));
+  S.hp=Math.max(0,Math.min(S.mh,Math.round(rt*S.mh/50)*50));
+  ls(K_HP,String(S.hp));rHpBar();
+  if(S.tab==='combo'){if(S.ko)rCombos();else uKo();}
+}
+
+function rMOpts(){
+  var ch='',gh='',sh='',wh='',ph='',pg='',i;
+  for(i=0;i<4;i++)ch+='<button type="button" class="ob'+(S.mch===CH[i]?' on':'')+'" data-mc="'+CH[i]+'">'+CL[CH[i]]+'</button>';
+  for(i=0;i<GO.length;i++)gh+='<button type="button" class="ob'+(S.mg===GO[i]?' on':'')+'" data-mg="'+GO[i]+'">'+fg(GO[i])+'</button>';
+  for(i=0;i<4;i++)sh+='<button type="button" class="ob'+(S.msa===SO[i]?' on':'')+'" data-ms="'+SO[i]+'">'+(SO[i]==='none'?'なし':'SA'+SO[i])+'</button>';
+  var wo=[['','なし'],['A','A'],['B','B']];
+  for(i=0;i<3;i++)wh+='<button type="button" class="ob'+(S.msd===wo[i][0]?' on':'')+'" data-mw="'+wo[i][0]+'">'+wo[i][1]+'</button>';
+  for(i=0;i<5;i++)ph+='<button type="button" class="pt'+(S.pt===i?' on':'')+'" data-pt="'+i+'">'+PT[i]+'</button>';
+  var mv=(PAL[S.mch]||PAL.akuma)[S.pt].split(',');
+  for(i=0;i<mv.length;i++)pg+='<button type="button" class="pb" data-pm="'+esc(mv[i])+'">'+esc(mv[i])+'</button>';
+  $('mChar').innerHTML=ch;$('mG').innerHTML=gh;$('mSa').innerHTML=sh;$('mSide').innerHTML=wh;$('pTabs').innerHTML=ph;$('pGrid').innerHTML=pg;
+}
+function openM(id){
+  var mc=$('mCat'),oh='',c=null,i;
+  for(i=0;i<CATS.length;i++)oh+='<option value="'+esc(CATS[i])+'">'+esc(CATS[i])+'</option>';
+  mc.innerHTML=oh;
+  if(id)for(i=0;i<S.cs.length;i++)if(S.cs[i].id===id){c=S.cs[i];break;}
+  if(c){S.eid=c.id;S.mch=c.char;S.mg=c.gauge;S.msa=c.sa;S.msd=c.side||'';$('mTi').textContent='コンボ編集';mc.value=CATS.indexOf(c.cat)>=0?c.cat:'カスタム';$('mName').value=c.name;$('mRec').value=c.recipe;$('mDmg').value=c.dmg!==null?c.dmg:'';$('mPlus').value=c.plusF;$('mMemo').value=c.memo;$('mEst').checked=c.est;}
+  else{S.eid=null;S.mch=S.ch;S.mg=0;S.msa='none';S.msd='';$('mTi').textContent='コンボ追加';mc.value='中央';$('mName').value=$('mRec').value=$('mDmg').value=$('mPlus').value=$('mMemo').value='';$('mEst').checked=(S.ch==='ken'||S.ch==='luke');}
+  rMOpts();$('mBg').classList.remove('hide');
+}
+function closeM(){$('mBg').classList.add('hide');}
+function saveM(){
+  var rc=$('mRec').value.trim(),dr=$('mDmg').value.trim(),dv=dr===''?null:+dr;
+  var it={id:S.eid||('u_'+Date.now()+'_'+Math.random().toString(36).slice(2,6)),char:S.mch,cat:$('mCat').value,name:$('mName').value.trim()||rc.slice(0,22)||'コンボ',recipe:nr(rc),dmg:(dv!==null&&!isNaN(dv))?dv:null,gauge:ng(S.mg),sa:ns(S.msa),plusF:$('mPlus').value.trim(),memo:$('mMemo').value.trim(),side:S.msd,est:$('mEst').checked};
+  if(S.eid){for(var i=0;i<S.cs.length;i++)if(S.cs[i].id===S.eid){S.cs[i]=it;break;}toast('更新しました');}
+  else{S.cs.unshift(it);toast('追加しました');}
+  save();closeM();rChars();rCombos();
+}
+
+function init(){
+  try{
+    var go='<option value="all">すべて</option>',so=go,i;
+    for(i=0;i<GO.length;i++)go+='<option value="'+GO[i]+'">'+fg(GO[i])+'</option>';
+    for(i=0;i<SO.length;i++)so+='<option value="'+SO[i]+'">'+(SO[i]==='none'?'なし':'SA'+SO[i])+'</option>';
+    $('fG').innerHTML=go;$('fSa').innerHTML=so;
+    load();rHpBar();rHpJumps();rChars();swTab('combo');
+
+    var drag=0,raf=0,lx=0,ref=$('hpRef');
+    function sched(x){lx=x;if(!raf)raf=(window.requestAnimationFrame||function(cb){return setTimeout(cb,16);})(function(){raf=0;setHpX(lx);});}
+    ref.addEventListener('pointerdown',function(e){drag=1;try{if(ref.setPointerCapture)ref.setPointerCapture(e.pointerId);}catch(_){}setHpX(e.clientX);});
+    ref.addEventListener('pointermove',function(e){if(drag)sched(e.clientX);});
+    ref.addEventListener('pointerup',function(){drag=0;});
+    ref.addEventListener('pointercancel',function(){drag=0;});
+    ref.addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();S.hp=Math.max(0,Math.min(S.mh,S.hp+(e.key==='ArrowRight'?250:-250)));ls(K_HP,String(S.hp));rHpBar();if(S.tab==='combo'){if(S.ko)rCombos();else uKo();}}
+    });
+
+    $('maxBtn').addEventListener('click',function(){S.mh=MHS[(MHS.indexOf(S.mh)+1)%MHS.length];S.hp=Math.min(S.hp,S.mh);ls(K_MH,String(S.mh));ls(K_HP,String(S.hp));rHpBar();rHpJumps();if(S.tab==='combo'){if(S.ko)rCombos();else uKo();}});
+    $('caSw').addEventListener('click',function(){S.ca=!S.ca;ls(K_CA,S.ca?'1':'0');rHpBar();if(S.tab==='combo')rCombos();});
+    $('addBtn').addEventListener('click',function(){openM(null);});
+    $('mCl').addEventListener('click',closeM);$('mCan').addEventListener('click',closeM);$('mSav').addEventListener('click',saveM);
+    $('mBg').addEventListener('click',function(e){if(e.target===$('mBg'))closeM();});
+    $('koBtn').addEventListener('click',function(){S.ko=!S.ko;rCombos();});
+    $('fltBtn').addEventListener('click',function(){S.fo=!S.fo;rCombos();});
+    $('fCat').addEventListener('change',function(e){S.fc=e.target.value;if(S.fc==='壁ドン(ガード)')S.ws='A';else if(S.fc==='壁ドン(ヒット)')S.ws='B';ls(K_W,S.ws);rCombos();});
+    $('fG').addEventListener('change',function(e){S.fg=e.target.value;rCombos();});
+    $('fSa').addEventListener('change',function(e){S.fsa=e.target.value;rCombos();});
+    $('fQ').addEventListener('input',function(e){S.fq=e.target.value;rCombos();});
+    $('oQ').addEventListener('input',function(e){S.oq=e.target.value;rOki();});
+    $('rstBtn').addEventListener('click',function(){if(!confirm('すべてのコンボを初期データに戻しますか？'))return;S.cs=allDef();save();markSeeds();rChars();rCombos();toast('初期データに戻しました');});
+
+    document.addEventListener('click',function(e){
+      var el=e.target;while(el&&el!==document&&el.tagName!=='BUTTON')el=el.parentNode;
+      if(!el||el.tagName!=='BUTTON')return;
+      var d=el.dataset;
+      if(d.hp!==undefined){S.hp=+d.hp;ls(K_HP,String(S.hp));rHpBar();if(S.tab==='combo'){if(S.ko)rCombos();else uKo();}}
+      else if(d.ch){S.ch=d.ch;S.fc='all';S.os='すべて';S.oq='';$('oQ').value='';ls(K_CH,S.ch);rChars();swTab(S.tab);}
+      else if(d.tab)swTab(d.tab);
+      else if(d.ws){S.ws=d.ws;ls(K_W,S.ws);S.fc=d.ws==='A'?'壁ドン(ガード)':'壁ドン(ヒット)';rCombos();}
+      else if(d.wsa){S.wsa=d.wsa;rWall();}
+      else if(d.jmp){var cs=document.querySelectorAll('.cc');for(var i=0;i<cs.length;i++)if(cs[i].getAttribute('data-cid')===d.jmp){(function(cd){sScroll(cd);cd.classList.add('hl');setTimeout(function(){cd.classList.remove('hl');},1500);})(cs[i]);break;}}
+      else if(d.of)jmpOki(d.of);
+      else if(d.os){S.os=d.os;rOki();}
+      else if(d.ow){S.fc=S.ws==='A'?'壁ドン(ガード)':'壁ドン(ヒット)';S.fo=true;swTab('combo');}
+      else if(d.ed)openM(d.ed);
+      else if(d.dl){
+        var t=null,j,nx=[];
+        for(j=0;j<S.cs.length;j++)if(S.cs[j].id===d.dl){t=S.cs[j];break;}
+        if(t&&confirm('「'+t.name+'」を削除しますか？')){for(j=0;j<S.cs.length;j++)if(S.cs[j].id!==d.dl)nx.push(S.cs[j]);S.cs=nx;save();rChars();rCombos();toast('削除しました');}
+      }
+      else if(d.mc){S.mch=d.mc;rMOpts();}
+      else if(d.mg!==undefined){S.mg=d.mg==='full'?'full':+d.mg;rMOpts();}
+      else if(d.ms){S.msa=d.ms;rMOpts();}
+      else if(d.mw!==undefined){S.msd=d.mw;rMOpts();}
+      else if(d.pt!==undefined){S.pt=+d.pt;rMOpts();}
+      else if(d.pm){var ta=$('mRec'),cur=ta.value.trim();ta.value=cur?cur+' › '+d.pm:d.pm;}
+    });
+  }catch(e){err(e&&e.message?e.message:String(e));}
+}
+window.addEventListener('error',function(e){if(e&&e.message)err(e.message);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
