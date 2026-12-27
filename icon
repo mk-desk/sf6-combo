@@ -1,0 +1,8 @@
+<!-- ブラウザのタブ用アイコン -->
+<link rel="icon" type="image/jpeg" href="./icon.jpg">
+
+<!-- iPhone / iPad のホーム画面追加用 -->
+<link rel="apple-touch-icon" sizes="180x180" href="./icon.jpg">
+
+<!-- スマホのブラウザ上部バーの色をアイコンの背景色に合わせる -->
+<meta name="theme-color" content="#242e3c">
