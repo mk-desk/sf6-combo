@@ -1,561 +1,167 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f7">
 <title>SF6 Combo Note</title>
+<link rel="icon" href="./icon.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="./icon.jpg">
+<link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b4534d'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='700' fill='%23faf9f7'%3ESF6%3C/text%3E%3C/svg%3E" type="image/svg+xml">
 <style>
-*,*::before,*::after{box-sizing:border-box}
-:root{--bg:#f1f5f9;--card:#fff;--sub:#f8fafc;--bd:#e2e8f0;--bds:#cbd5e1;--tx:#0f172a;--txs:#475569;--txm:#64748b;--ac:#b91c1c;--acs:#fef2f2;--acb:#fecaca;--sh:rgba(185,28,28,.28)}
-body[data-char="luke"]{--ac:#1d4ed8;--acs:#eff6ff;--acb:#bfdbfe;--sh:rgba(29,78,216,.28)}
-html,body{margin:0;padding:0;overflow-x:hidden;background:var(--bg);color:var(--tx);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-tap-highlight-color:transparent}
-button,input,select,textarea{font:inherit;color:inherit}
-input,select,textarea{font-size:16px}
-button{cursor:pointer;border:none;background:none;touch-action:manipulation;padding:0}
-.hidden{display:none!important}
-.err-bar{position:fixed;top:0;left:0;right:0;z-index:9999;background:#dc2626;color:#fff;padding:8px 12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;word-break:break-word}
-.err-x{color:#fff;font-size:18px;font-weight:900;padding:0 6px}
-.hdr{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--bd);padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
-.hdr-in,.main{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
-.main{padding:10px 12px 100px}
-.row{display:flex;align-items:center;gap:8px}
-.row-sb{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
-.title{margin:0;font-size:16px;font-weight:900;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.title i{width:4px;height:18px;border-radius:99px;background:var(--ac);display:block}
-.seg{display:inline-flex;background:#e2e8f0;padding:2px;border-radius:99px;gap:2px}
-.seg-b{padding:5px 10px;border-radius:99px;font-size:12px;font-weight:800;color:var(--txs);white-space:nowrap}
-.seg-b.a-akuma{background:#fff;color:#b91c1c;box-shadow:0 1px 2px rgba(0,0,0,.14)}
-.seg-b.a-luke{background:#fff;color:#1d4ed8;box-shadow:0 1px 2px rgba(0,0,0,.14)}
-.pill-b{padding:6px 10px;border-radius:99px;background:var(--sub);border:1px solid var(--bds);font-size:12px;font-weight:800;color:#334155;white-space:nowrap}
-.srch-w{position:relative;flex:1;min-width:0}
-.srch{width:100%;height:38px;padding:0 32px 0 10px;border-radius:10px;border:1px solid var(--bds);background:var(--sub);outline:none}
-.srch:focus{background:#fff;border-color:var(--ac)}
-.srch-x{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:28px;height:28px;font-size:16px;color:var(--txm)}
-.flt-b{height:38px;padding:0 12px;border-radius:10px;background:#fff;border:1px solid var(--bds);font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.flt-b.on{background:var(--acs);border-color:var(--ac);color:var(--ac)}
-.bcnt{min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:var(--ac);color:#fff;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
-/* Battle HUD */
-.hud{background:#0f172a;color:#f8fafc;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;user-select:none;-webkit-user-select:none}
-.h-lbl{font-size:12px;font-weight:800;color:#cbd5e1}
-.h-val{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
-.h-val.ca{color:#facc15}.h-val.warn{color:#fb923c}.h-val.bo{color:#f87171}
-.h-tag{padding:2px 6px;border-radius:4px;font-size:10px;font-weight:800}
-.h-tag.l{background:#059669;color:#fff}.h-tag.ca{background:#dc2626;color:#fff}
-.h-heal{padding:2px 7px;border-radius:4px;background:#334155;color:#f8fafc;font-size:10px;font-weight:800}
-.mhp{display:inline-flex;background:#020617;border:1px solid #334155;border-radius:6px;padding:2px;gap:2px}
-.mhp-b{padding:3px 6px;border-radius:4px;font-size:11px;font-weight:700;color:#94a3b8;font-variant-numeric:tabular-nums}
-.mhp-b.on{background:#2563eb;color:#fff}
-.hud-track{touch-action:pan-y;cursor:pointer;display:flex;align-items:center;padding:0 5px}
-.hud-track.hp{height:32px}.hud-track.dr{height:28px}.hud-track.sa{height:24px}
-.hp-bar{width:100%;height:12px;transform:skewX(-18deg);border-radius:3px;overflow:hidden;background:#1e293b;border:1px solid #334155;position:relative;pointer-events:none}
-.hp-f{position:absolute;inset:0 auto 0 0;background:#22c55e}
-.hp-f.mid{background:#eab308}.hp-f.ca{background:#facc15}
-.tk{position:absolute;top:0;bottom:0;width:1.5px;background:rgba(255,255,255,.45);z-index:2}
-.tk.t25{left:25%;background:rgba(250,204,21,.9)}.tk.t50{left:50%}
-.tk-lbl{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:0 5px;font-size:10px;font-weight:700;color:#94a3b8;margin-top:-6px}
-.d-g,.s-g{width:100%;display:grid;pointer-events:none}
-.d-g{grid-template-columns:repeat(6,1fr);gap:4px}.s-g{grid-template-columns:repeat(3,1fr);gap:6px}
-.seg-i{height:10px;transform:skewX(-18deg);border-radius:2px;background:#1e293b;border:1px solid #334155}
-.seg-i.g{background:#22c55e;border-color:#4ade80}.seg-i.a{background:#f59e0b;border-color:#fbbf24}.seg-i.b{background:#450a0a;border-color:#ef4444}
-.seg-i.bl{background:#3b82f6;border-color:#60a5fa}.seg-i.cg{background:#ef4444;border-color:#fca5a5;box-shadow:0 0 6px rgba(239,68,68,.7)}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.h-tog{min-height:38px;padding:6px 10px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#cbd5e1;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:left}
-.h-tog i{width:9px;height:9px;border-radius:99px;background:#475569;flex-shrink:0;display:block}
-.h-tog.on{background:#064e3b;border-color:#10b981;color:#ecfdf5}.h-tog.on i{background:#34d399}
-.h-tog.ca.on{background:#7f1d1d;border-color:#f87171;color:#fff}.h-tog.ca.on i{background:#fca5a5}
-/* Filter Panel */
-.panel,.card,.empty{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
-.panel{display:flex;flex-direction:column;gap:10px}
-.tabs3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#f1f5f9;padding:3px;border-radius:8px}
-.tab-b{min-height:34px;padding:4px;border-radius:6px;font-size:13px;font-weight:700;color:var(--txs);display:inline-flex;align-items:center;justify-content:center;gap:4px}
-.tab-b.on{background:#fff;color:var(--tx);font-weight:800;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.gt{font-size:11px;font-weight:800;color:var(--txm);margin:0 0 4px}
-.ob{min-height:38px;padding:6px 9px;border-radius:8px;background:var(--sub);border:1px solid var(--bd);color:#334155;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:left;word-break:break-word}
-.ob.on{background:var(--ac);border-color:var(--ac);color:#fff}
-.ob.p.on{background:#4338ca;border-color:#4338ca;color:#fff}
-.ob.s.on{background:var(--acs);border-color:var(--ac);color:var(--ac)}
-.oc{flex-shrink:0;min-width:20px;padding:1px 5px;border-radius:99px;background:#fff;border:1px solid var(--bd);color:var(--txs);font-size:10px;font-weight:800;text-align:center}
-.ob.on .oc{background:rgba(255,255,255,.22);border-color:transparent;color:#fff}
-.srow{display:flex;flex-wrap:wrap;gap:5px}
-.schip{padding:3px 8px;border-radius:99px;background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;font-size:11px;font-weight:700}
-/* Cards */
-.clist{display:flex;flex-direction:column;gap:9px}
-.card{display:flex;flex-direction:column;gap:8px;padding:12px}
-.card.lt{border-color:#10b981;box-shadow:0 2px 8px rgba(16,185,129,.14)}
-.cdmg{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1;text-align:right}
-.bgs{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.bg{padding:2px 6px;border-radius:4px;font-size:10px;font-weight:800;white-space:nowrap}
-.bg.stA{background:#dbeafe;color:#1e40af}.bg.stB{background:#fee2e2;color:#991b1b}.bg.stC{background:#f3e8ff;color:#6b21a8}
-.bg.g{background:#e2e8f0;color:#334155}.bg.l{background:#059669;color:#fff}.bg.bo{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
-.bg.ca{background:#fef3c7;color:#92400e;border:1px solid #fde68a}.bg.d{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}.bg.sa{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
-.rbox{background:var(--sub);border:1px solid var(--bd);border-radius:8px;padding:8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:13px}
-.tok{padding:2px 5px;border-radius:5px;background:#fff;border:1px solid var(--bds);font-weight:700;word-break:break-word}
-.tok.d{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}.tok.sa{background:#fffbeb;border-color:#fcd34d;color:#92400e}
-.ar{color:#94a3b8;font-weight:800}
-.memo{margin:0;border-left:3px solid var(--bds);padding:2px 0 2px 8px;font-size:12px;color:var(--txs);word-break:break-word}
-.cftr{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding-top:6px;border-top:1px solid #f1f5f9}
-.ab{min-height:32px;padding:4px 9px;border-radius:6px;background:var(--sub);border:1px solid var(--bds);color:#334155;font-size:12px;font-weight:700}
-.ab.bd.on{background:#0f172a;border-color:#0f172a;color:#fff}
-.ab.del{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
-.bdp{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:9px;display:flex;flex-direction:column;gap:6px;overflow-x:auto}
-.bdt{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
-.bdt th,.bdt td{padding:4px 6px;border-bottom:1px solid #1e293b;text-align:right;white-space:nowrap}
-.bdt th:first-child,.bdt td:first-child{text-align:left;font-weight:700}
-.bdt th{color:#94a3b8;font-size:11px}.bdt .dm{color:#38bdf8;font-weight:800}
-.df-b{min-height:42px;padding:8px;border-radius:10px;background:#fff;border:1px solid var(--bds);color:#334155;font-size:12px;font-weight:800;text-align:center}
-.df-b.pri{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}
-.empty{text-align:center;padding:28px 14px;border-style:dashed;color:var(--txs)}
-.fab{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));right:16px;z-index:30;height:46px;padding:0 18px;border-radius:99px;background:var(--ac);color:#fff;font-size:14px;font-weight:800;box-shadow:0 6px 18px var(--sh)}
-/* Modal */
-.mbd{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.55);display:none;pointer-events:none;align-items:center;justify-content:center;padding:10px}
-.mbd.open{display:flex;pointer-events:auto}
-.mdg{display:flex;flex-direction:column;width:min(100%,540px);max-height:90dvh;background:#fff;border-radius:14px;overflow:hidden}
-.mhd,.mftr{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--bd);gap:8px}
-.mftr{border-bottom:none;border-top:1px solid var(--bd)}
-.mbody{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
-.mx{width:32px;height:32px;border-radius:99px;background:#f1f5f9;border:1px solid var(--bds);font-size:18px;font-weight:700}
-.flbl{display:block;font-size:12px;font-weight:800;color:#334155;margin-bottom:4px}
-.finp{width:100%;border:1px solid var(--bds);border-radius:8px;padding:8px 10px;background:var(--sub);outline:none}
-.prev{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:9px;display:flex;flex-direction:column;gap:6px}
-.pal{background:var(--sub);border:1px solid var(--bd);border-radius:10px;padding:9px;display:flex;flex-direction:column;gap:7px}
-.ptabs{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#e2e8f0;padding:3px;border-radius:8px}
-.ptabs .tab-b{font-size:11px;min-height:30px}
-.str4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.str-b{min-height:34px;border-radius:7px;background:#fff;border:1px solid var(--bds);font-size:12px;font-weight:800}
-.str-b.on{background:var(--ac);border-color:var(--ac);color:#fff}
-.pmv{min-height:36px;padding:5px;border-radius:7px;background:#fff;border:1px solid var(--bds);font-size:12px;font-weight:700;text-align:center;word-break:break-word}
-.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:120;pointer-events:none;opacity:0;transition:opacity .18s}
-.toast.show{opacity:1}
-.toast span{padding:7px 14px;border-radius:99px;background:#0f172a;color:#fff;font-size:12px;font-weight:700}
-.itbl{width:100%;border-collapse:collapse;font-size:12px}
-.itbl th,.itbl td{padding:4px 6px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
-</style>
-</head>
-<body data-char="akuma">
-<div id="errBar" class="err-bar hidden" role="alert"><span id="errTx"></span><button type="button" data-action="cls-err" class="err-x">&times;</button></div>
-
-<header class="hdr"><div class="hdr-in">
-  <div class="row-sb">
-    <h1 class="title"><i></i><span>SF6 Combo Note</span></h1>
-    <div class="row" style="gap:6px">
-      <div class="seg">
-        <button type="button" data-action="switch-char" data-char="akuma" id="cAkuma" class="seg-b a-akuma">C豪鬼</button>
-        <button type="button" data-action="switch-char" data-char="luke" id="cLuke" class="seg-b">Cルーク</button>
-      </div>
-      <button type="button" data-action="open-info" class="pill-b">公式値</button>
-    </div>
-  </div>
-  <div class="row">
-    <div class="srch-w">
-      <input type="text" id="searchInput" class="srch" placeholder="レシピ・メモ・始動で検索">
-      <button type="button" data-action="clear-search" id="btnClrS" class="srch-x hidden">&times;</button>
-    </div>
-    <button type="button" data-action="toggle-filter" id="btnFlt" class="flt-b"><span>絞り込み</span><span id="fBadge" class="bcnt hidden">0</span></button>
-  </div>
-</div></header>
-
-<main class="main">
-  <div class="hud">
-    <div class="row-sb">
-      <div class="row" style="gap:6px;flex-wrap:wrap">
-        <span class="h-lbl">相手HP</span>
-        <span id="hpVal" class="h-val">10000</span>
-        <span id="ltTag" class="h-tag l hidden">リーサル絞込中</span>
-        <button type="button" data-action="heal-hp" id="btnHeal" class="h-heal hidden">全回復</button>
-      </div>
-      <div class="mhp">
-        <button type="button" data-action="set-maxhp" data-val="9000" class="mhp-b">9000</button>
-        <button type="button" data-action="set-maxhp" data-val="10000" class="mhp-b on">10000</button>
-        <button type="button" data-action="set-maxhp" data-val="10500" class="mhp-b">10500</button>
-        <button type="button" data-action="set-maxhp" data-val="11000" class="mhp-b">11000</button>
-      </div>
-    </div>
-    <div id="hpTrk" class="hud-track hp" role="slider"><div class="hp-bar"><div id="hpFill" class="hp-f" style="width:100%"></div><div class="tk t25"></div><div class="tk t50"></div></div></div>
-    <div class="tk-lbl"><span>0</span><span style="color:#fde047">25%</span><span style="text-align:center">50%</span><span style="text-align:right">MAX</span></div>
-    <div class="row-sb"><span class="h-lbl">自分Dゲージ</span><span id="dVal" class="h-val">6/6</span></div>
-    <div id="dTrk" class="hud-track dr" role="slider"><div class="d-g"><div class="seg-i g"></div><div class="seg-i g"></div><div class="seg-i g"></div><div class="seg-i g"></div><div class="seg-i g"></div><div class="seg-i g"></div></div></div>
-    <div class="row-sb"><div class="row" style="gap:6px"><span class="h-lbl">自分SA</span><span id="sVal" class="h-val">3/3</span><span id="caMax" class="h-tag ca hidden">CA MAX</span></div><button type="button" data-action="set-sa0" id="btnSa0" class="mhp-b">SA 0</button></div>
-    <div id="sTrk" class="hud-track sa" role="slider"><div class="s-g"><div class="seg-i bl"></div><div class="seg-i bl"></div><div class="seg-i bl"></div></div></div>
-    <div class="g2" style="padding-top:4px;border-top:1px solid #1e293b">
-      <button type="button" data-action="tog-bo" id="btnBO" class="h-tog"><span>BOしないのみ</span><i></i></button>
-      <button type="button" data-action="tog-ca" id="btnCA" class="h-tog ca"><span>自分CA可 (HP25%↓)</span><i></i></button>
-    </div>
-  </div>
-
-  <section id="fltPanel" class="panel hidden">
-    <div class="tabs3">
-      <button type="button" data-action="set-ftab" data-tab="sit" id="ft-sit" class="tab-b on">状況</button>
-      <button type="button" data-action="set-ftab" data-tab="prt" id="ft-prt" class="tab-b">パーツ</button>
-      <button type="button" data-action="set-ftab" data-tab="srt" id="ft-srt" class="tab-b">並び替え</button>
-    </div>
-    <div id="fp-sit" style="display:flex;flex-direction:column;gap:8px"></div>
-    <div id="fp-prt" class="hidden" style="display:flex;flex-direction:column;gap:8px">
-      <div id="selParts" class="srow hidden"></div>
-      <div id="prtGrid" class="g2"></div>
-    </div>
-    <div id="fp-srt" class="hidden"><div class="g2">
-      <button type="button" data-action="set-sort" data-sort="dmg" class="ob s">ダメージ高い順</button>
-      <button type="button" data-action="set-sort" data-sort="drive" class="ob s">消費D少ない順</button>
-      <button type="button" data-action="set-sort" data-sort="dmgL" class="ob s">ダメージ低い順</button>
-      <button type="button" data-action="set-sort" data-sort="new" class="ob s on">新しい順</button>
-    </div></div>
-    <div class="row-sb" style="padding-top:6px;border-top:1px solid #f1f5f9">
-      <button type="button" data-action="rst-flt" style="font-size:12px;font-weight:700;color:var(--txm);text-decoration:underline">条件を全解除</button>
-      <button type="button" data-action="toggle-filter" class="pill-b">閉じる</button>
-    </div>
-  </section>
-
-  <div class="row-sb" style="font-size:12px;color:var(--txm);padding:0 2px"><span><strong id="cCnt" style="color:var(--tx)">0</strong> 件</span><span id="sHint">新しい順</span></div>
-  <div id="cList" class="clist"></div>
-  <div id="empty" class="empty hidden"><p id="empT" style="margin:0 0 4px;font-weight:800"></p><p style="margin:0;font-size:12px">条件を緩めるか「＋ 追加」から登録してください。</p></div>
-  <div class="g2" style="padding-top:6px">
-    <button type="button" data-action="add-50" class="df-b pri">A/B/C全50件を追加（既存保持）</button>
-    <button type="button" data-action="rst-50" class="df-b">初期50件に戻す</button>
-  </div>
-</main>
-
-<button type="button" data-action="open-add" class="fab">＋ 追加</button>
-
-<div id="cModal" class="mbd"><div class="mdg">
-  <div class="mhd"><h2 id="cmTitle" style="margin:0;font-size:15px;font-weight:900">コンボを追加</h2><button type="button" data-action="cls-cm" class="mx">&times;</button></div>
-  <form id="cForm" style="display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden">
-    <div class="mbody">
-      <input type="hidden" id="editId">
-      <div style="display:flex;justify-content:center" data-pal="1">
-        <div class="seg">
-          <button type="button" tabindex="-1" data-action="set-mc" data-char="akuma" id="mcAk" class="seg-b a-akuma">C豪鬼</button>
-          <button type="button" tabindex="-1" data-action="set-mc" data-char="luke" id="mcLk" class="seg-b">Cルーク</button>
-        </div>
-      </div>
-      <div class="g2" data-pal="1">
-        <div><label class="flbl">始動</label><select id="inSt" class="finp"><option value="A">A:単発(2中P)</option><option value="B">B:2発(強灼火PC)</option><option value="C">C:3発(中PTC)</option><option value="">その他</option></select></div>
-        <div><label class="flbl">ゲージ</label><select id="inG" class="finp"><option value="2G">2G</option><option value="3G">3G</option><option value="4G">4G</option><option value="5G">5G</option><option value="6G">6G</option><option value="フル">フル</option></select></div>
-      </div>
-      <div class="g2" data-pal="1">
-        <div><label class="flbl">SA区分</label><select id="inGrp" class="finp"><option value="SA無し">SA無し</option><option value="SA1">SA1</option><option value="SA2">SA2</option><option value="SA3">SA3</option></select></div>
-        <div><label class="flbl">カテゴリ</label><select id="inCat" class="finp"><option value="画面端">画面端</option><option value="中央">中央</option></select></div>
-      </div>
-      <div><label class="flbl" for="inRec">レシピ *</label><textarea id="inRec" class="finp" rows="3" required placeholder="下のパレットで入力"></textarea></div>
-      <div class="prev" data-pal="1">
-        <div class="row-sb"><div class="row" style="gap:6px;flex-wrap:wrap"><span id="pDmg" style="font-size:19px;font-weight:900;color:#92400e">--</span><span id="pRes" class="bgs"></span></div>
-          <div class="row" style="gap:5px"><button type="button" tabindex="-1" data-action="tog-pbd" id="btnPbd" class="pill-b hidden">内訳</button></div>
-        </div>
-        <div id="pBd" class="hidden"></div>
-      </div>
-      <div class="pal" data-pal="1">
-        <div class="g2"><button type="button" tabindex="-1" data-action="pal-undo" class="pmv">&#9003; 1つ戻す</button><button type="button" tabindex="-1" data-action="pal-clr" class="pmv" style="color:#b91c1c">クリア</button></div>
-        <div class="ptabs">
-          <button type="button" tabindex="-1" data-action="set-pt" data-tab="nu" class="tab-b on">通常</button>
-          <button type="button" tabindex="-1" data-action="set-pt" data-tab="cm" class="tab-b">特殊</button>
-          <button type="button" tabindex="-1" data-action="set-pt" data-tab="sp" class="tab-b">必殺</button>
-          <button type="button" tabindex="-1" data-action="set-pt" data-tab="sa" class="tab-b">SA</button>
-          <button type="button" tabindex="-1" data-action="set-pt" data-tab="dr" class="tab-b">DR・他</button>
-        </div>
-        <div id="palBody" style="display:flex;flex-direction:column;gap:6px"></div>
-      </div>
-      <div class="g2">
-        <label class="ob"><input type="checkbox" id="inBO"><span>BO前提</span></label>
-        <input type="number" id="inD" class="finp" inputmode="numeric" placeholder="D消費(自動)">
-      </div>
-      <div><label class="flbl" for="inMemo">メモ</label><input type="text" id="inMemo" class="finp" placeholder="備考・起き攻めなど"></div>
-    </div>
-    <div class="mftr">
-      <button type="button" data-action="cls-cm" class="df-b" style="flex:1">キャンセル</button>
-      <button type="submit" class="df-b" style="flex:2;background:var(--ac);border-color:var(--ac);color:#fff">保存</button>
-    </div>
-  </form>
-</div></div>
-
-<div id="iModal" class="mbd"><div class="mdg">
-  <div class="mhd"><h2 style="margin:0;font-size:15px;font-weight:900">公式値・補正ルール (2026)</h2><button type="button" data-action="cls-im" class="mx">&times;</button></div>
-  <div class="mbody" style="font-size:12px">
-    <div style="background:var(--sub);border:1px solid var(--bd);border-radius:8px;padding:9px">
-      <strong>2026年パッチ更新</strong><ul style="margin:5px 0 0;padding-left:18px;line-height:1.5">
-        <li><b>2026.03.17</b>：豪鬼 タメ波動 / ODタメ波動 = <b>1350</b></li>
-        <li><b>2026.08.03</b>：ルーク ライジング <b>1000/1100/1300</b>、SA2 <b>3000</b></li>
-        <li><b>2026.12.17</b>：豪鬼 骸斬りは直前中KのCH/PCを継承</li>
-      </ul>
-    </div>
-    <div style="background:var(--sub);border:1px solid var(--bd);border-radius:8px;padding:9px">
-      <strong>補正ルール</strong><ul style="margin:5px 0 0;padding-left:18px;line-height:1.5">
-        <li>進行：<code>[100,100,80,70,60,50,40,30,20,10]</code></li>
-        <li>DR：<code>floor(scale × 0.85)</code>（1回のみ、下限10→8可）</li>
-        <li>SA最低保証：SA1/空中SA1 30%、SA2 40%、SA3/CA 50%</li>
-        <li><code>cs</code>（コンボ補正）：追加step = <code>cs/10 - 1</code>（例: 中竜/六腑=20→+1、SA2=40→+3）</li>
-      </ul>
-    </div>
-    <div style="overflow-x:auto"><table class="itbl"><thead><tr><th>略称</th><th>公式名</th><th>基礎</th><th>備考</th></tr></thead><tbody>
-      <tr><td>4強K</td><td>羅豪脚</td><td>800</td><td>始20</td></tr>
-      <tr><td>6中K</td><td>裂槍脚</td><td>700</td><td>—</td></tr>
-      <tr><td>骸切り</td><td>立中K＞骸斬り</td><td>700+600</td><td>コ20・CH/PC継承</td></tr>
-      <tr><td>ODタメ波動</td><td>OD豪波動(溜)</td><td>1350</td><td>2026.03.17</td></tr>
-      <tr><td>中竜 / 強竜</td><td>中/強竜巻斬空脚</td><td>1000 / 1600</td><td>中コ20</td></tr>
-      <tr><td>空中SA1</td><td>天魔豪斬空</td><td>2000</td><td>保30</td></tr>
-      <tr><td>SA2 / SA3</td><td>崩天劫火 / 禍坏</td><td>2800 / 4000</td><td>保40/50</td></tr>
-    </tbody></table></div>
-  </div>
-  <div class="mftr"><button type="button" data-action="cls-im" class="df-b" style="flex:1;background:var(--ac);border-color:var(--ac);color:#fff">閉じる</button></div>
-</div></div>
-
-<div id="toast" class="toast"><span id="toastTx"></span></div>
-
-<script>
-const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const showErr=m=>{$('errTx').textContent='エラー: '+m;$('errBar').classList.remove('hidden')};
-window.addEventListener('error',e=>showErr(e.message||'JSエラー'));
-window.addEventListener('unhandledrejection',e=>showErr(e.reason?.message||String(e.reason||'非同期エラー')));
-
-const KEY='sf6_combo_note_combos_v1';
-const lsGet=(k,fb)=>{try{const v=localStorage.getItem(k);return v===null?null:JSON.parse(v)}catch{return fb}};
-const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{toast('保存に失敗しました')}};
-const LADDER=[100,100,80,70,60,50,40,30,20,10];
-const PART_CHIPS=['OD灼火','ODタメ波動','タメ波動','4強K','R骸切り','空中SA1','OD百鬼','OD斬空','中竜','弱昇龍','OD昇龍','強竜'];
-const ALIAS={'羅豪脚':'4強K','裂槍脚':'6中K','骸斬り':'骸切り','OD豪波動(溜)':'ODタメ波動','OD最大溜め波動':'ODタメ波動','強波動(溜)':'タメ波動','最大溜め波動':'タメ波動','天魔豪斬空':'空中SA1','滅殺豪波動':'SA1','崩天劫火':'SA2','禍坏':'SA3','中竜巻':'中竜','強竜巻':'強竜','弱豪昇龍拳':'弱昇龍','中豪昇龍拳':'中昇龍','強豪昇龍拳':'強昇龍','OD豪昇龍拳':'OD昇龍','中PTC':'六腑穿ち','立中P':'中P','立中K':'中K'};
-
-// [name,dmg,cat(nu|cm|sp|sa),ss,cs,dc,saLv,minScale,flag,str]
-const exM=a=>a.map(t=>({n:t[0],d:t[1],cat:t[2],ss:t[3]||0,cs:t[4]||0,dc:t[5]||0,sa:t[6]||0,min:t[7]||0,f:t[8]||'',str:t[9]||''}));
-const DB={
-akuma:exM([
-  ['弱P',300,'nu',20],['弱K',300,'nu',20],['2弱P',300,'nu',20],['2弱K',200,'nu',20],['中P',600,'nu'],['2中P',600,'nu'],['中K',700,'nu',0,0,0,0,0,'mk'],['2中K',500,'nu',20],['強P',800,'nu'],['2強P',900,'nu'],['強K',800,'nu',0,20],['2強K',900,'nu'],['J中P',700,'nu'],['J中K',500,'nu'],['J強P',800,'nu'],['J強K',800,'nu'],
-  ['6中P',600,'cm'],['6中K',700,'cm'],['4強K',800,'cm',20],['六腑穿ち',700,'cm',0,20],['骸斬り',600,'cm',0,20,0,0,0,'mu'],['鬼哭1',800,'cm'],['鬼哭2',600,'cm'],['鬼哭3',875,'cm'],['天魔空刃脚',800,'cm',20,20],
-  ['弱波動',700,'sp',0,0,0,0,0,'','弱'],['中波動',700,'sp',0,0,0,0,0,'','中'],['強波動',700,'sp',0,0,0,0,0,'','強'],['波動',700,'sp',0,0,0,0,0,'','強'],['タメ波動',1350,'sp',0,0,0,0,0,'A','強'],['OD波動',1000,'sp',0,0,2,0,0,'','OD'],['ODタメ波動',1350,'sp',0,0,2,0,0,'A','OD'],
-  ['斬空',600,'sp',40,0,0,0,0,'','強'],['OD斬空',900,'sp',0,0,2,0,0,'','OD'],['OD百鬼斬空',900,'sp',0,0,2,0,0,'A','OD'],
-  ['弱昇龍',1100,'sp',20,0,0,0,0,'','弱'],['中昇龍',1300,'sp',20,0,0,0,0,'','中'],['強昇龍',1500,'sp',20,0,0,0,0,'','強'],['OD昇龍',1700,'sp',0,0,2,0,0,'','OD'],
-  ['弱竜',600,'sp',0,20,0,0,0,'','弱'],['中竜',1000,'sp',0,20,0,0,0,'','中'],['強竜',1600,'sp',0,0,0,0,0,'','強'],['OD竜',1000,'sp',0,0,2,0,0,'','OD'],['空中竜巻',900,'sp',30,0,0,0,0,'','弱'],['OD空中竜巻',1300,'sp',0,20,2,0,0,'','OD'],
-  ['弱灼火(1)',700,'sp',0,0,0,0,0,'','弱'],['弱灼火(2)',500,'sp',0,0,0,0,0,'','弱'],['中灼火(1)',800,'sp',0,0,0,0,0,'','中'],['中灼火(2)',600,'sp',0,0,0,0,0,'','中'],['強灼火(1)',900,'sp',0,0,0,0,0,'','強'],['強灼火(2)',600,'sp',0,30,0,0,0,'','強'],['OD灼火1',700,'sp',20,0,2,0,0,'','OD'],['OD灼火2',700,'sp',0,0,0,0,0,'','OD'],
-  ['OD百鬼',0,'sp',0,0,2,0,0,'nsA','OD'],['百鬼P',1300,'sp',0,0,0,0,0,'A'],['百鬼K',700,'sp',30,20,0,0,0,'A'],['百鬼豪斬',1000,'sp',0,0,0,0,0,'A'],['百鬼螺旋',1300,'sp',0,20,2,0,0,'','OD'],['朧',2200,'sp',0,0,0,0,0,'ob'],
-  ['SA1',2200,'sa',0,0,0,1,30,'sa'],['空中SA1',2000,'sa',0,0,0,1,30,'sa'],['SA2',2800,'sa',40,40,0,2,40,'sa'],['SA3',4000,'sa',0,0,0,3,50,'sa'],['CA',4500,'sa',0,0,0,3,50,'sa'],['瞬獄殺',4700,'sa',0,0,0,3,50,'sa']
-]),
-luke:exM([
-  ['弱P',300,'nu',20],['弱K',300,'nu',20],['2弱P',300,'nu',20],['2弱K',200,'nu',20],['中P',600,'nu'],['2中P',600,'nu',15],['中K',700,'nu'],['2中K',500,'nu',20],['強P',800,'nu'],['2強P',800,'nu',0,15],['強K',900,'nu'],['2強K',900,'nu'],
-  ['サプレッサー',800,'cm'],['アウトロー',1000,'cm'],['ダブル1',800,'cm'],['ダブル2',600,'cm',0,20],
-  ['サンドブラスト',600,'sp',0,0,0,0,0,'','強'],['ODサンド',800,'sp',20,20,2,0,0,'','OD'],['フェイタル',1000,'sp',0,0,1,0,0,'A','OD'],
-  ['弱ナックル',700,'sp',0,0,0,0,0,'','弱'],['中ナックル',900,'sp',0,0,0,0,0,'','中'],['強ナックル',1000,'sp',0,0,0,0,0,'','強'],['ODナックル',800,'sp',0,0,2,0,0,'','OD'],['DDT',2500,'sp',0,0,1,0,0,'A','OD'],
-  ['弱ライジング',1000,'sp',0,0,0,0,0,'','弱'],['中ライジング',1100,'sp',0,0,0,0,0,'','中'],['強ライジング',1300,'sp',0,0,0,0,0,'','強'],['ODライジング',1400,'sp',0,0,2,0,0,'','OD'],['スラムダンク',600,'sp',0,0,1,0,0,'A','OD'],
-  ['SA1',2000,'sa',0,0,0,1,30,'sa'],['SA2',3000,'sa',0,0,0,2,40,'sa'],['SA3',4000,'sa',0,0,0,3,50,'sa'],['CA',4500,'sa',0,0,0,3,50,'sa']
-])};
-
-const PRE={A:'2中P > OD灼火(1→2) > ',B:'強灼火(1)PC > 2強P > OD灼火(1→2) > ',C:'立中P > 六腑穿ち > OD灼火(1→2) > '};
-// [group,gauge,starter,tail,drive,sa,bo,variant,memo]
-const DEFAULT_COMBOS=[
-  ['SA無し','2G','A','4強K > 中竜 > 強竜',2,0,0,'',''],['SA無し','2G','B','2強P > 波動 > 強竜',2,0,0,'',''],['SA無し','2G','C','2強P > 波動 > 強竜',2,0,0,'',''],
-  ['SA無し','4G','A','4強K > ODタメ波動 > 中竜 > 強竜',4,0,0,'',''],['SA無し','4G','B','2強P > OD竜 > 強竜',4,0,0,'',''],['SA無し','4G','C','2強P > OD竜 > 強竜',4,0,0,'',''],
-  ['SA無し','6G','A','4強K > ODタメ波動 > OD百鬼斬空 > 強竜',6,0,0,'',''],['SA無し','6G','B','4強K > ODタメ波動 > OD百鬼斬空 > 強竜',6,0,0,'',''],['SA無し','6G','C','2強P > OD竜 > OD昇龍',6,0,0,'',''],
-  ['SA無し','フル','A','4強K > ODタメ波動 > OD竜 > OD昇龍',6,0,1,'','BO前提'],['SA無し','フル','B','4強K > ODタメ波動 > OD竜 > OD昇龍',6,0,1,'','BO前提'],['SA無し','フル','C','4強K > ODタメ波動 > R6中K > 生R中K > R4強K > 中竜 > 強竜',6,0,1,'','BO前提'],
-  ['SA1','2G','A','2強P > 波動 > SA1',2,1,0,'',''],['SA1','2G','B','2強P > 波動 > SA1',2,1,0,'',''],['SA1','2G','C','4強K > タメ波動 > SA1',2,1,0,'',''],
-  ['SA1','3G','A','4強K > タメ波動 > R骸切り > SA1',3,1,0,'',''],['SA1','3G','B','4強K > タメ波動 > R骸切り > SA1',3,1,0,'',''],['SA1','3G','C','4強K > タメ波動 > R骸切り > SA1',3,1,0,'',''],
-  ['SA1','4G','A','4強K > ODタメ波動 > 空中SA1 > 強竜',4,1,0,'',''],['SA1','4G','B','4強K > OD百鬼 > 空中SA1 > 強竜',4,1,0,'','ODタメ波動ルートなら5465(+315)'],['SA1','4G','C','4強K > ODタメ波動 > 空中SA1 > 強竜',4,1,0,'',''],
-  ['SA1','5G','B','4強K > ODタメ波動 > R4強K > 百鬼K > SA1',5,1,0,'',''],['SA1','5G','C','4強K > ODタメ波動 > R4強K > 百鬼K > SA1',5,1,0,'',''],
-  ['SA1','6G','A','4強K > ODタメ波動 > 空中SA1 > OD昇龍',6,1,0,'',''],['SA1','6G','B','4強K > ODタメ波動 > R6中K > R骸切り > SA1',6,1,1,'','生R+CDR込みBO'],['SA1','6G','C','4強K > ODタメ波動 > R6中K > R骸切り > SA1',6,1,1,'','生R+CDR込みBO'],
-  ['SA2','2G','A','2強P > 波動 > SA2',2,2,0,'',''],['SA2','2G','A','SA2 > 4強K > 中竜 > 強竜',2,2,0,'A+','OD灼火キャンSA2・A比+110'],['SA2','2G','B','4強K > タメ波動 > SA2',2,2,0,'',''],['SA2','2G','C','4強K > タメ波動 > SA2',2,2,0,'',''],
-  ['SA2','3G','A','4強K > タメ波動 > R骸切り > SA2',3,2,0,'',''],['SA2','3G','B','4強K > タメ波動 > R骸切り > SA2',3,2,0,'',''],['SA2','3G','C','4強K > タメ波動 > R骸切り > SA2',3,2,0,'',''],
-  ['SA2','4G','A','4強K > ODタメ波動 > 空中SA1 > SA1',4,2,0,'','SA1×2・5G/6G Aより高火力'],['SA2','4G','B','4強K > ODタメ波動 > 空中SA1 > SA1',4,2,0,'','SA1×2'],['SA2','4G','B','4強K > ODタメ波動 > 斬空 > SA2',4,2,0,'B+',''],['SA2','4G','C','4強K > ODタメ波動 > 空中SA1 > SA1',4,2,0,'','SA1×2'],
-  ['SA2','5G','A','4強K > ODタメ波動 > R4強K > 百鬼K > SA2',5,2,0,'',''],['SA2','5G','B','4強K > ODタメ波動 > R4強K > 百鬼K > SA2',5,2,0,'',''],['SA2','5G','C','4強K > ODタメ波動 > R4強K > 百鬼K > SA2',5,2,0,'',''],
-  ['SA2','6G','A','4強K > ODタメ波動 > R6中K > R骸切り > SA2',6,2,1,'','生R+CDR込みBO'],['SA2','6G','B','4強K > ODタメ波動 > OD灼火(1→2) > SA2',6,2,0,'',''],['SA2','6G','C','4強K > ODタメ波動 > R6中K > R骸切り > SA2',6,2,1,'','生R+CDR込みBO'],
-  ['SA2','フル','A','4強K > ODタメ波動 > R2強P > R4強K > 百鬼K > SA2',6,2,1,'','BO前提'],['SA2','フル','B','4強K > ODタメ波動 > R2強P > R4強K > 百鬼K > SA2',6,2,1,'','BO前提'],['SA2','フル','C','4強K > ODタメ波動 > R2強P > R4強K > 百鬼K > SA2',6,2,1,'','BO前提'],['SA2','フル','C','4強K > ODタメ波動 > R6中K > R中K > R4強K > 百鬼K > SA2',6,2,1,'C+','BO前提'],
-  ['SA3','フル','A','4強K > ODタメ波動 > R2強P > R2強P > 中竜 > 弱昇龍 > SA3',6,3,1,'','BO前提'],['SA3','フル','B','4強K > ODタメ波動 > OD斬空 > 中竜 > 弱昇龍 > SA3',6,3,0,'','D6本・BOなし可'],['SA3','フル','C','4強K > ODタメ波動 > R6中K > R中K > R2強P > 中竜 > 弱昇龍 > SA3',6,3,1,'','BO前提']
-].map((t,i)=>({id:`def_${i+1}`,char:'akuma',cat:'画面端',group:t[0],gauge:t[1],starter:t[2],variant:t[7]||t[2],recipe:PRE[t[2]]+t[3],drive:t[4],sa:t[5],burnout:!!t[6],memo:t[8]||''}));
-
-let combos=[],curChar='akuma',mChar='akuma',fOpen=false,fTab='sit',fSt='',fGrp='',fG='',selParts=[],curSort='dmg',expBd=new Set();
-let maxHp=10000,oppHp=10000,myD=6,avoidBO=false,mySa=3,myCa=false,pTab='nu',spStr='強',pBdOn=false,tTimer=0;
-
-function toast(m){$('toastTx').textContent=m;$('toast').classList.add('show');clearTimeout(tTimer);tTimer=setTimeout(()=>$('toast').classList.remove('show'),1800)}
-function load(){const d=lsGet(KEY,null);if(Array.isArray(d))combos=d;else{combos=DEFAULT_COMBOS.map(c=>({...c}));lsSet(KEY,combos)}}
-
-function calcCombo(recipe,opts={}){
-  const ch=opts.char||'akuma',caOn=!!opts.caEnabled;
-  const rawToks=String(recipe||'').split(/[>＞,]/).map(s=>s.trim()).filter(Boolean);
-  const exp=[];
-  for(let t of rawToks){
-    let dr=false,dcAdd=0;
-    if(/^CDR/.test(t)){dr=true;dcAdd=3;t=t.slice(3).trim()}
-    else if(/^生R/.test(t)){dr=true;dcAdd=1;t=t.slice(2).trim()}
-    else if(/^DR/.test(t)){dr=true;dcAdd=1;t=t.slice(2).trim()}
-    else if(/^R(?![a-zA-Z])/.test(t)&&t.length>1){dr=true;dcAdd=1;t=t.slice(1).trim()}
-    if(!t)continue;
-    let st='';if(/PC$/i.test(t)){st='PC';t=t.slice(0,-2).replace(/[()]$/,'').trim()}
-    else if(/CH$/i.test(t)){st='CH';t=t.slice(0,-2).replace(/[()]$/,'').trim()}
-    const b=ALIAS[t]||t;
-    if(b==='OD灼火(1→2)'||b==='OD灼火')exp.push({b:'OD灼火1',dr,st,dcAdd},{b:'OD灼火2',dr:false,st:'',dcAdd:0});
-    else if(b==='骸切り')exp.push({b:'中K',dr,st,dcAdd},{b:'骸斬り',dr:false,st:'',dcAdd:0});
-    else exp.push({b,dr,st,dcAdd});
-  }
-  let step=0,drOn=false,total=0,dc=0,sa=0,prevMk='',isFirst=true;
-  const tags=[],steps=[];const addTag=x=>{if(!tags.includes(x))tags.push(x)};
-  for(const tk of exp){
-    if(tk.dr){if(!drOn){drOn=true;addTag('DR×0.85')}dc+=tk.dcAdd}
-    const m=DB[ch]?.find(x=>x.n===tk.b);if(!m)continue;
-    dc+=m.dc;sa+=m.sa;
-    if(m.f.includes('nsA'))continue;
-    let base=m.d,lbl=m.n;
-    if(m.n==='SA3'&&caOn){base=4500;lbl='CA';addTag('CA+250')}
-    if(m.f.includes('ob')&&tk.st==='PC'){base=2900;addTag('朧PC')}
-    else if(!m.f.includes('sa')&&(tk.st==='PC'||tk.st==='CH'||(m.f.includes('mu')&&prevMk))){
-      base=Math.floor(base*1.2);addTag(m.f.includes('mu')&&prevMk?`継承${prevMk}×1.2`:`${tk.st}×1.2`);
-    }
-    const bScale=LADDER[Math.min(step,9)];
-    let curScale=drOn?Math.floor(bScale*0.85):bScale;
-    let fh=false;
-    if(m.min&&curScale<m.min){curScale=m.min;fh=true;addTag(`最低保証${m.min}%`)}
-    const dm=Math.floor(base*curScale/100);total+=dm;
-    steps.push({l:lbl+(tk.st?`(${tk.st})`:''),b:base,s:curScale,fh,dm});
-    if(m.d>0){const extra=m.cs?Math.max(0,Math.round(m.cs/10)-1):0;step+=1+extra}
-    prevMk=m.f.includes('mk')&&tk.st?tk.st:'';isFirst=false;
-  }
-  return{dmg:steps.length?total:null,dc,sa,tags,steps};
+:root{
+  --bg:#faf9f7;
+  --sf:#f8f6f2;
+  --sf2:#f1eee8;
+  --inp:#ffffff;
+  --bd:#e5e0d8;
+  --track:#e8e3dc;
+  --tx:#3c3a37;
+  --tx2:#6b655d;
+  --tx3:#8c857b;
+  --ac:#b4534d;
+  --ac-h:#9d453f;
+  --ac-s:#f6ebe9;
+  --ac-b:#dfc0bd;
+  --dg:#6c9a83;
+  --dg-s:#edf4f0;
+  --dg-b:#c3d9cd;
+  --sa:#c29156;
+  --sa-s:#f9f2e7;
+  --sa-b:#e7d2b4;
+  --ca:#c99a42;
+  --ca-s:#fbf4e3;
+  --ca-b:#e8d39f;
+  --sh:0 2px 10px rgba(60,58,55,.06);
 }
-const bdHtml=r=>!r.steps?.length?'':`<div class="bdp"><div class="bgs">${r.tags.map(t=>`<span class="bg sa">${esc(t)}</span>`).join('')}</div><table class="bdt"><thead><tr><th>技名</th><th>基礎</th><th>補正</th><th>ダメ</th></tr></thead><tbody>${r.steps.map(s=>`<tr><td>${esc(s.l)}</td><td>${s.b}</td><td>${s.s}%${s.fh?'(保)':''}</td><td class="dm">${s.dm}</td></tr>`).join('')}</tbody></table></div>`;
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.45;overflow-x:hidden}
+button,input,select,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none;padding:0}
+.app{max-width:760px;margin:0 auto;padding:10px 12px 64px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 10px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand-ic{width:30px;height:30px;border-radius:9px;background:var(--ac);color:#faf9f7;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;overflow:hidden;flex-shrink:0}
+.brand-ic img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-title{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--tx);white-space:nowrap}
+.btn-add{background:var(--ac);color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:10px;white-space:nowrap;box-shadow:0 1px 4px rgba(180,83,77,.2)}
+.btn-add:active{background:var(--ac-h)}
 
-function renderAll(){
-  document.body.dataset.char=curChar;
-  $('cAkuma').className='seg-b'+(curChar==='akuma'?' a-akuma':'');
-  $('cLuke').className='seg-b'+(curChar==='luke'?' a-luke':'');
-  const cc=combos.filter(c=>c.char===curChar);
-  const fCnt=(fSt?1:0)+(fGrp?1:0)+(fG?1:0)+selParts.length+(oppHp<maxHp?1:0)+(myD<6?1:0)+(avoidBO?1:0)+(mySa<3?1:0)+(myCa?1:0);
-  $('fBadge').textContent=fCnt;$('fBadge').classList.toggle('hidden',!fCnt);$('btnFlt').classList.toggle('on',fOpen||!!fCnt);
-  // HUD
-  const pct=maxHp?oppHp/maxHp*100:100,isCa=oppHp>0&&pct<=25,ltOn=oppHp<maxHp;
-  $('hpVal').textContent=`${oppHp} / ${maxHp}`;$('hpVal').className='h-val'+(isCa?' ca':'');
-  $('ltTag').classList.toggle('hidden',!ltOn);$('btnHeal').classList.toggle('hidden',!ltOn);
-  $('hpFill').style.width=pct+'%';$('hpFill').className='hp-f'+(isCa?' ca':pct<=50?' mid':'');
-  document.querySelectorAll('.mhp-b[data-val]').forEach(b=>b.classList.toggle('on',+b.dataset.val===maxHp));
-  $('dVal').textContent=myD===0?'BO (0/6)':`${myD}/6`;$('dVal').className='h-val'+(myD===0?' bo':myD<=2?' warn':'');
-  document.querySelectorAll('#dTrk .seg-i').forEach((e,i)=>e.className='seg-i'+(myD===0?' b':i<myD?(myD<=2?' a':' g'):''));
-  const cg=myCa&&mySa===3;$('sVal').textContent=`${mySa}/3`;$('caMax').classList.toggle('hidden',!cg);$('btnSa0').classList.toggle('on',mySa===0);
-  document.querySelectorAll('#sTrk .seg-i').forEach((e,i)=>e.className='seg-i'+(i<mySa?(cg?' cg':' bl'):''));
-  $('btnBO').classList.toggle('on',avoidBO);$('btnCA').classList.toggle('on',myCa);
-  // Panel
-  $('fltPanel').classList.toggle('hidden',!fOpen);
-  ['sit','prt','srt'].forEach(t=>{$('ft-'+t).classList.toggle('on',fTab===t);$('fp-'+t).classList.toggle('hidden',fTab!==t)});
-  const stOpts=[['','全始動'],['A','A:単発(2中P)'],['B','B:2発(強灼火PC)'],['C','C:3発(中PTC)']];
-  const grpOpts=[['','全て'],['SA無し','SA無し'],['SA1','SA1'],['SA2','SA2'],['SA3','SA3'],['画面端','画面端']];
-  const gOpts=[['','全ゲージ'],['2G','2G'],['3G','3G'],['4G','4G'],['5G','5G'],['6G','6G'],['フル','フル']];
-  $('fp-sit').innerHTML=
-    `<div><div class="gt">始動</div><div class="g2">${stOpts.map(([v,l])=>`<button type="button" data-action="set-st" data-v="${v}" class="ob${fSt===v?' on':''}"><span>${l}</span><span class="oc">${v?cc.filter(c=>c.starter===v).length:cc.length}</span></button>`).join('')}</div></div>`+
-    `<div><div class="gt">SA区分・カテゴリ</div><div class="g2">${grpOpts.map(([v,l])=>`<button type="button" data-action="set-grp" data-v="${v}" class="ob${fGrp===v?' on':''}"><span>${l}</span><span class="oc">${v==='画面端'?cc.filter(c=>c.cat==='画面端').length:v?cc.filter(c=>c.group===v).length:cc.length}</span></button>`).join('')}</div></div>`+
-    `<div><div class="gt">ゲージ</div><div class="g2">${gOpts.map(([v,l])=>`<button type="button" data-action="set-g" data-v="${v}" class="ob${fG===v?' on':''}"><span>${l}</span></button>`).join('')}</div></div>`;
-  $('selParts').classList.toggle('hidden',!selParts.length);
-  $('selParts').innerHTML=selParts.map(p=>`<button type="button" data-action="tog-part" data-p="${esc(p)}" class="schip">${esc(p)} ×</button>`).join('');
-  $('prtGrid').innerHTML=PART_CHIPS.map(p=>`<button type="button" data-action="tog-part" data-p="${esc(p)}" class="ob p${selParts.includes(p)?' on':''}"><span>${esc(p)}</span></button>`).join('');
-  document.querySelectorAll('#fp-srt .ob').forEach(b=>b.classList.toggle('on',b.dataset.sort===curSort));
-  // List
-  const q=$('searchInput').value.trim().toLowerCase();$('btnClrS').classList.toggle('hidden',!q);
-  let ls=cc.map(c=>{const r=calcCombo(c.recipe,{char:c.char,caEnabled:myCa});return{c,r,dc:c.drive??r.dc,sa:c.sa??r.sa}});
-  if(fSt)ls=ls.filter(x=>x.c.starter===fSt);
-  if(fGrp)ls=ls.filter(x=>fGrp==='画面端'?x.c.cat==='画面端':x.c.group===fGrp);
-  if(fG)ls=ls.filter(x=>x.c.gauge===fG);
-  if(selParts.length)ls=ls.filter(x=>selParts.every(p=>x.c.recipe.includes(p)));
-  if(q)ls=ls.filter(x=>(x.c.recipe+' '+(x.c.memo||'')+' '+(x.c.variant||'')+' '+(x.c.gauge||'')).toLowerCase().includes(q));
-  ls=ls.filter(x=>x.dc<=myD&&(!avoidBO||!x.c.burnout)&&x.sa<=mySa&&(!ltOn||(x.r.dmg!=null&&x.r.dmg>=oppHp)));
-  const sNames={dmg:'ダメージ高い順',drive:'消費D少ない順',dmgL:'ダメージ低い順',new:'新しい順'};$('sHint').textContent=sNames[curSort];
-  if(curSort==='dmg')ls.sort((a,b)=>(b.r.dmg??-1)-(a.r.dmg??-1));
-  else if(curSort==='dmgL')ls.sort((a,b)=>(a.r.dmg??99999)-(b.r.dmg??99999));
-  else if(curSort==='drive')ls.sort((a,b)=>a.dc-b.dc||(b.r.dmg||0)-(a.r.dmg||0));
-  $('cCnt').textContent=ls.length;$('empty').classList.toggle('hidden',!!ls.length);
-  if(!ls.length){$('cList').innerHTML='';$('empT').textContent=cc.length?'条件に一致するコンボがありません':'登録コンボはありません';return}
-  $('cList').innerHTML=ls.map(({c,r,dc,sa})=>{
-    const lt=ltOn&&r.dmg!=null&&r.dmg>=oppHp,op=expBd.has(c.id),stCls=c.starter?'st'+c.starter:'g';
-    const rTok=c.recipe.split(/[>＞,]/).map(s=>s.trim()).filter(Boolean).map((t,i,a)=>`<span class="tok${/^(CDR|生R|DR|R|OD)/.test(t)?' d':/^(SA|空中SA|CA|瞬獄)/.test(t)?' sa':''}">${esc(t)}</span>${i<a.length-1?'<span class="ar">&gt;</span>':''}`).join('');
-    return`<article class="card${lt?' lt':''}"><div class="row-sb" style="align-items:flex-start"><div class="bgs" style="flex:1;min-width:0">${c.variant||c.starter?`<span class="bg ${stCls}">${esc(c.variant||c.starter)}</span>`:''}${c.gauge?`<span class="bg g">${esc(c.gauge)}</span>`:''}${c.group?`<span class="bg g">${esc(c.group)}</span>`:''}${lt?`<span class="bg l">LETHAL</span>`:''}${c.burnout?'<span class="bg bo">BO前提</span>':''}${myCa&&sa>=3?'<span class="bg ca">CA</span>':''}</div><div><div class="cdmg">${r.dmg!=null?r.dmg.toLocaleString():'--'}</div><div class="bgs" style="justify-content:flex-end"><span class="bg d">D${dc}</span>${sa?`<span class="bg sa">SA${sa}</span>`:''}</div></div></div><div class="rbox">${rTok}</div>${c.memo?`<p class="memo">${esc(c.memo)}</p>`:''}<div class="cftr"><button type="button" data-action="tog-bd" data-id="${esc(c.id)}" class="ab bd${op?' on':''}">内訳</button><button type="button" data-action="dup-c" data-id="${esc(c.id)}" class="ab">複製</button><button type="button" data-action="edt-c" data-id="${esc(c.id)}" class="ab">編集</button><button type="button" data-action="del-c" data-id="${esc(c.id)}" class="ab del">削除</button></div>${op?bdHtml(r):''}</article>`;
-  }).join('');
-}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh)}
+.hp-card{padding:11px 12px 10px;margin-bottom:10px}
+.hp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.hp-read{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--tx)}
+.hp-val{font-variant-numeric:tabular-nums;font-size:15px;font-weight:800;color:var(--ac)}
+.max-chip{font-size:11px;font-weight:700;color:var(--tx2);background:var(--sf2);border:1px solid var(--bd);border-radius:999px;padding:3px 8px}
+.ca-sw{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--tx2);user-select:none}
+.ca-sw.on{color:var(--ca)}
+.ca-track{width:40px;height:22px;border-radius:999px;background:var(--track);border:1px solid var(--bd);position:relative;transition:background .16s,border-color .16s;flex-shrink:0}
+.ca-sw.on .ca-track{background:var(--ca-s);border-color:var(--ca)}
+.ca-knob{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid var(--bd);box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .16s,background .16s}
+.ca-sw.on .ca-knob{transform:translateX(18px);background:var(--ca);border-color:var(--ca)}
 
-function renderPal(){
-  document.querySelectorAll('.ptabs .tab-b').forEach(b=>b.classList.toggle('on',b.dataset.tab===pTab));
-  const db=DB[mChar];
-  if(pTab==='sp'){
-    $('palBody').innerHTML=`<div class="str4">${['弱','中','強','OD'].map(s=>`<button type="button" tabindex="-1" data-action="set-str" data-s="${s}" class="str-b${spStr===s?' on':''}">${s}</button>`).join('')}</div><div class="g2">${db.filter(m=>m.cat==='sp'&&(m.f.includes('A')||m.str===spStr)).map(m=>`<button type="button" tabindex="-1" data-action="pal-add" data-m="${esc(m.n)}" class="pmv">${esc(m.n)}</button>`).join('')}</div>`;
-  }else if(pTab==='dr'){
-    $('palBody').innerHTML=`<div class="g2">${['R','生R','PC','CH','>'].map(x=>`<button type="button" tabindex="-1" data-action="${x==='>'?'pal-sep':(x==='PC'||x==='CH'?'pal-mod':'pal-add')}" data-m="${x}" class="pmv">${x}</button>`).join('')}</div>`;
-  }else{
-    $('palBody').innerHTML=`<div class="g2">${db.filter(m=>m.cat===pTab).map(m=>`<button type="button" tabindex="-1" data-action="pal-add" data-m="${esc(m.n)}" class="pmv">${esc(m.n)}</button>`).join('')}</div>`;
-  }
-}
-function updPrev(){
-  const r=calcCombo($('inRec').value.trim(),{char:mChar,caEnabled:myCa});
-  $('pDmg').textContent=r.dmg!=null?r.dmg.toLocaleString():'--';
-  $('pRes').innerHTML=r.dmg!=null?`<span class="bg d">D${r.dc}</span>${r.sa?`<span class="bg sa">SA${r.sa}</span>`:''}`:'';
-  $('btnPbd').classList.toggle('hidden',r.dmg==null);
-  $('pBd').classList.toggle('hidden',!pBdOn||r.dmg==null);$('pBd').innerHTML=pBdOn&&r.dmg!=null?bdHtml(r):'';
-}
-function openCM(id){
-  $('cForm').reset();pTab='nu';spStr='強';pBdOn=false;
-  const c=id?combos.find(x=>x.id===id):null;
-  $('cmTitle').textContent=c?'コンボを編集':'コンボを追加';$('editId').value=c?c.id:'';
-  mChar=c?c.char:curChar;
-  if(c){$('inSt').value=c.starter||'';$('inG').value=c.gauge||'2G';$('inGrp').value=c.group||'SA無し';$('inCat').value=c.cat||'画面端';$('inRec').value=c.recipe;$('inMemo').value=c.memo||'';$('inBO').checked=!!c.burnout;$('inD').value=c.drive??''}
-  $('mcAk').className='seg-b'+(mChar==='akuma'?' a-akuma':'');$('mcLk').className='seg-b'+(mChar==='luke'?' a-luke':'');
-  renderPal();updPrev();$('cModal').classList.add('open');
-}
+.hp-ref{padding:4px 6px;touch-action:none;cursor:pointer;outline:none}
+.hp-ref:focus-visible .hp-track{box-shadow:inset 0 0 0 2px var(--ac)}
+.hp-bar-area{position:relative;height:22px}
+.hp-track{position:relative;width:100%;height:100%;background:var(--track);border-radius:4px;overflow:hidden;transform:skewX(-18deg);box-shadow:inset 0 0 0 1px var(--bd)}
+.hp-fill{position:absolute;top:0;left:0;bottom:0;background:linear-gradient(90deg,#c97a75 0%,var(--ac) 100%);transition:width .05s linear}
+.hp-fill.low{background:linear-gradient(90deg,#d8b163 0%,var(--ca) 100%)}
+.hp-tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(250,249,247,.75);pointer-events:none}
+.hp-tick.t25{left:25%;width:2px;background:rgba(201,154,66,.9)}
+.hp-tick.t50{left:50%}
+.hp-tick.t75{left:75%}
+.hp-handle-layer{position:absolute;inset:0;transform:skewX(-18deg);pointer-events:none}
+.hp-handle{position:absolute;top:-2px;bottom:-2px;width:10px;border-radius:3px;background:#fff;border:2px solid var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.hp-jumps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.hp-j{font-size:11px;font-weight:700;color:var(--tx2);background:var(--sf2);border:1px solid var(--bd);border-radius:8px;padding:5px 4px;text-align:center;font-variant-numeric:tabular-nums}
+.hp-j.ca-j{color:#9a7121;background:var(--ca-s);border-color:var(--ca-b)}
+.hp-j:active{opacity:.8}
 
-function handleGlobalClick(e){
-  const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;
-  switch(a){
-    case'cls-err':$('errBar').classList.add('hidden');break;
-    case'switch-char':curChar=b.dataset.char;selParts=[];renderAll();break;
-    case'open-info':$('iModal').classList.add('open');break;
-    case'cls-im':$('iModal').classList.remove('open');break;
-    case'clear-search':$('searchInput').value='';renderAll();break;
-    case'toggle-filter':fOpen=!fOpen;renderAll();break;
-    case'set-ftab':fTab=b.dataset.tab;renderAll();break;
-    case'set-st':fSt=b.dataset.v;renderAll();break;
-    case'set-grp':fGrp=b.dataset.v;renderAll();break;
-    case'set-g':fG=b.dataset.v;renderAll();break;
-    case'tog-part':{const p=b.dataset.p,i=selParts.indexOf(p);i<0?selParts.push(p):selParts.splice(i,1);renderAll();break}
-    case'set-sort':curSort=b.dataset.sort;renderAll();break;
-    case'rst-flt':fSt='';fGrp='';fG='';selParts=[];oppHp=maxHp;myD=6;avoidBO=false;mySa=3;myCa=false;curSort='dmg';$('searchInput').value='';renderAll();break;
-    case'set-maxhp':{const nm=+b.dataset.val;if(oppHp>=maxHp||oppHp>nm)oppHp=nm;maxHp=nm;renderAll();break}
-    case'heal-hp':oppHp=maxHp;renderAll();break;
-    case'set-sa0':mySa=0;renderAll();break;
-    case'tog-bo':avoidBO=!avoidBO;renderAll();break;
-    case'tog-ca':myCa=!myCa;renderAll();break;
-    case'tog-bd':{const id=b.dataset.id;expBd.has(id)?expBd.delete(id):expBd.add(id);renderAll();break}
-    case'dup-c':{const t=combos.find(x=>x.id===b.dataset.id);if(t){combos.unshift({...t,id:'c_'+Date.now()});lsSet(KEY,combos);renderAll();toast('複製しました')}break}
-    case'edt-c':openCM(b.dataset.id);break;
-    case'del-c':{const t=combos.find(x=>x.id===b.dataset.id);if(t&&confirm(`このコンボを削除しますか？`)){combos=combos.filter(x=>x.id!==t.id);expBd.delete(t.id);lsSet(KEY,combos);renderAll();toast('削除しました')}break}
-    case'open-add':openCM(null);break;
-    case'cls-cm':$('cModal').classList.remove('open');break;
-    case'set-mc':mChar=b.dataset.char;$('mcAk').className='seg-b'+(mChar==='akuma'?' a-akuma':'');$('mcLk').className='seg-b'+(mChar==='luke'?' a-luke':'');renderPal();updPrev();break;
-    case'set-pt':pTab=b.dataset.tab;renderPal();break;
-    case'set-str':spStr=b.dataset.s;renderPal();break;
-    case'pal-add':{const r=$('inRec'),v=r.value.trim();r.value=!v?b.dataset.m:v.endsWith('>')?v+' '+b.dataset.m:v+' > '+b.dataset.m;updPrev();break}
-    case'pal-mod':{const r=$('inRec');if(r.value.trim()){r.value=r.value.trim()+b.dataset.m;updPrev()}break}
-    case'pal-sep':{const r=$('inRec'),v=r.value.trim();if(v&&!v.endsWith('>'))r.value=v+' > ';break}
-    case'pal-undo':{const r=$('inRec'),v=r.value.trim();if(!v)break;if(/(PC|CH)$/.test(v))r.value=v.slice(0,-2).trim();else{const i=v.lastIndexOf('>');r.value=i<0?'':v.slice(0,i).trim()}updPrev();break}
-    case'pal-clr':$('inRec').value='';updPrev();break;
-    case'tog-pbd':pBdOn=!pBdOn;updPrev();break;
-    case'add-50':{let n=0;DEFAULT_COMBOS.forEach(d=>{if(!combos.some(c=>c.id===d.id||(c.char===d.char&&c.recipe.trim()===d.recipe.trim()))){combos.push({...d});n++}});if(n){lsSet(KEY,combos);renderAll();toast(`${n}件追加しました`)}else toast('すべて登録済みです');break}
-    case'rst-50':if(confirm('保存中のデータを初期50件に戻しますか？')){combos=DEFAULT_COMBOS.map(c=>({...c}));expBd.clear();lsSet(KEY,combos);curChar='akuma';renderAll();toast('50件に戻しました')}break;
-  }
-}
-document.addEventListener('click',handleGlobalClick);
-document.addEventListener('mousedown',e=>{if(e.target.closest('[data-pal] button'))e.preventDefault()});
+.char-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:var(--sf2);border:1px solid var(--bd);border-radius:12px;margin-bottom:10px}
+.char-btn{min-height:38px;border-radius:8px;font-size:12px;font-weight:700;color:var(--tx2);display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
+.char-btn.on{background:var(--inp);color:var(--ac);box-shadow:0 1px 4px rgba(60,58,55,.08);border:1px solid var(--ac-b)}
+.char-cnt{font-size:10px;font-weight:600;color:var(--tx3)}
+.char-btn.on .char-cnt{color:var(--ac)}
 
-function bindSlider(el,fn){
-  let id=null;const go=e=>{const r=el.getBoundingClientRect();if(r.width>0)fn(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)))};
-  el.addEventListener('pointerdown',e=>{id=e.pointerId;try{el.setPointerCapture(id)}catch{}go(e)});
-  el.addEventListener('pointermove',e=>{if(id===e.pointerId)go(e)});
-  const end=e=>{if(id===e.pointerId){id=null;try{el.releasePointerCapture(e.pointerId)}catch{}}};
-  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
-}
-function init(){
-  load();
-  $('searchInput').addEventListener('input',renderAll);
-  $('inRec').addEventListener('input',updPrev);
-  $('cForm').addEventListener('submit',e=>{
-    e.preventDefault();const rec=$('inRec').value.trim();if(!rec)return toast('レシピ必須');
-    const id=$('editId').value,r=calcCombo(rec,{char:mChar,caEnabled:myCa});
-    const p={char:mChar,starter:$('inSt').value,variant:$('inSt').value,gauge:$('inG').value,group:$('inGrp').value,cat:$('inCat').value,recipe:rec,memo:$('inMemo').value.trim(),burnout:$('inBO').checked,drive:$('inD').value!==''?+$('inD').value:r.dc,sa:r.sa};
-    if(id){const i=combos.findIndex(x=>x.id===id);if(i>=0)combos[i]={...combos[i],...p};toast('更新しました')}else{combos.unshift({id:'c_'+Date.now(),...p});toast('追加しました')}
-    lsSet(KEY,combos);$('cModal').classList.remove('open');curChar=mChar;renderAll();
-  });
-  bindSlider($('hpTrk'),r=>{const n=Math.max(0,Math.min(maxHp,Math.round(r*maxHp/100)*100));if(n!==oppHp){oppHp=n;renderAll()}});
-  bindSlider($('dTrk'),r=>{const n=r<=.04?0:Math.max(1,Math.min(6,Math.ceil(r*6)));if(n!==myD){myD=n;renderAll()}});
-  bindSlider($('sTrk'),r=>{const n=r<=.06?0:Math.max(1,Math.min(3,Math.ceil(r*3)));if(n!==mySa){mySa=n;renderAll()}});
-  renderAll();
-}
-init();
-</script>
-</body>
-</html>
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.tab-btn{min-height:40px;border-radius:11px;font-size:13px;font-weight:700;color:var(--tx2);background:var(--sf);border:1px solid var(--bd)}
+.tab-btn.on{background:var(--ac-s);color:var(--ac);border-color:var(--ac-b)}
+
+.sum-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:var(--tx2)}
+.sum-stats{display:flex;align-items:center;gap:8px;font-weight:700}
+.ko-pill{color:var(--ac);background:var(--ac-s);border:1px solid var(--ac-b);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.sum-acts{display:flex;align-items:center;gap:6px}
+.chip{font-size:12px;font-weight:700;color:var(--tx2);background:var(--sf);border:1px solid var(--bd);border-radius:999px;padding:6px 11px;min-height:32px}
+.chip.on{background:var(--ac-s);color:var(--ac);border-color:var(--ac-b)}
+
+.flt-panel{padding:11px;margin-bottom:10px;display:grid;gap:9px}
+.flt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:480px){.flt-grid{grid-template-columns:1fr 1fr}}
+.fld-lbl{display:block;font-size:11px;font-weight:700;color:var(--tx2);margin-bottom:4px}
+.inp{width:100%;background:var(--inp);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;font-size:13px;color:var(--tx)}
+.inp:focus{outline:none;border-color:var(--ac)}
+
+.wall-panel{padding:11px;margin-bottom:10px;border-color:var(--ac-b);background:#fcfaf7}
+.wall-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.wall-title{font-size:13px;font-weight:800;color:var(--ac)}
+.wall-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;background:var(--sf2);border:1px solid var(--bd);border-radius:10px;margin-bottom:8px}
+.wall-btn{min-height:34px;border-radius:7px;font-size:12px;font-weight:700;color:var(--tx2)}
+.wall-btn.on{background:var(--ac);color:#fff}
+.sa-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.sa-tab{font-size:11px;font-weight:700;color:var(--tx2);background:var(--sf);border:1px solid var(--bd);border-radius:999px;padding:5px 10px}
+.sa-tab.on{background:var(--sa-s);color:#8f632b;border-color:var(--sa-b)}
+.wall-list{display:grid;gap:6px;max-height:310px;overflow-y:auto;padding-right:2px}
+.w-row{width:100%;text-align:left;background:var(--inp);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.w-row:active{background:var(--ac-s)}
+.w-left{min-width:0;flex:1}
+.w-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:2px}
+.w-rec{font-size:12px;color:var(--tx);word-break:break-word}
+.w-right{text-align:right;flex-shrink:0}
+.w-dmg{font-size:15px;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums}
+.w-diff{font-size:10px;font-weight:700;color:var(--tx3)}
+.w-diff.up{color:var(--dg)}
+.w-diff.dn{color:var(--ac)}
+
+.list{display:grid;gap:8px}
+.c-card{padding:11px 12px;transition:border-color .2s,box-shadow .2s}
+.c-card.hl{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac-s)}
+.c-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:5px}
+.c-title-wrap{min-width:0;flex:1}
+.c-badges{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:3px}
+.c-name{font-size:14px;font-weight:700;color:var(--tx);word-break:break-word}
+.c-dmg-box{text-align:right;flex-shrink:0}
+.c-dmg-line{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.c-dmg{font-size:19px;font-weight:800;line-height:1.1;color:var(--tx);font-variant-numeric:tabular-nums}
+.c-dmg.ca{color:#9a7121}
+.c-rec{font-size:13px;color:var(--tx);background:var(--sf2);border-radius:8px;padding:7px 9px;margin:6px 0;word-break:break-word;line-height:1.5}
+.sep{color:var(--tx3);padding:0 3px;font-weight:600}
+.hl-od{color:#8f632b;font-weight:700}
+.hl-sa{color:var(--ac);font-weight:700}
+.hl-r{color:#49715d;font-weight:700}
+.c-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.c-memo{font-size:12px;color:var(--tx2);flex:1;min-width:140px}
+.c-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.act-btn{font-size:11px;font-weight:700;color:var(--tx2);background:var(--sf2);border:1px solid var(--bd);border-radius:7px;padding:5px 9px}
+.act-btn.del{color:var(--ac)}
+
+.b{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx2);white-space:nowrap}
+.b-dg{background:var(--dg-s);border-color:var(--dg-b);color:#446e59}
+.b-sa{background:var(--sa-s);border-color:var(--sa-b);color:#8f632b}
+.b-ca{background:var(--ca-s);border-color:var(--ca-b);color:#8f6a1f}
+.b-ko{background:var(--ac);border-color:var(--ac);color:#fff}
+.b-wa{background:#f3ede9;border-color:#d8c4b8;color:#7a4b38}
+.b-wb{background:var(--ac-s);border-color:var(--ac-b);color:var(--ac)}
+.b-est{background:var(--sf2);border-color:var(--bd);color:var(--tx3)}
+.b-f{background:#fff;border-color:var(--ac-b);color:var(--ac);cursor:pointer;font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px}
+
+.btn-reset{width:100%;margin-top:14px;padding:12px;border-radius:12px;background:var(--sf);border:1px solid var(--bd);color:var(--tx2);font-size:13px;font-weight:700}
+.btn-reset:active{background:var(--sf2)}
+
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.oki-card{padding:11px 12px}
+.oki-card.hl{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac-s)}
+.oki-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.oki-f{font-size:12px;font-weight:800;color:#fff;background:var(--ac);border-radius:6px;padding:2px 8px}
+.oki-area{font-size:10px;font-weight:700;color:var(--tx2);background:var(--sf2);border:1px solid var(--bd);border-radius:5px;padding:2px 6px}
+.oki-ender{font-size:13px;font-weight:700;color:var(--tx)}
+.oki-items{margin:4px 0 0;padding-left:18px;font-size:12.
